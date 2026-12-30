@@ -27,6 +27,26 @@ sys.path.insert(0, str(ROOT))
 
 DATA = ROOT / "data" / "decentral" / "delay_moments.jsonl"
 DONE = ROOT / "data" / "decentral" / "delay_games_done.txt"
+PARTS = ROOT / "data" / "decentral" / "delay_parts"   # one file per moment, written as soon as it is done
+
+
+def _key(gid: str, t: float, pid: str) -> str:
+    return f"{gid}_{t:.1f}_{pid}"
+
+
+def load_moments() -> list[dict]:
+    """All finished moments: the per-moment files (and any from the older single file)."""
+    ms, seen = [], set()
+    for f in sorted(PARTS.glob("*.json")) if PARTS.exists() else []:
+        m = json.loads(f.read_text())
+        ms.append(m)
+        seen.add(_key(m["game_id"], m["t"], m["play"]))
+    if DATA.exists():
+        for line in DATA.read_text().splitlines():
+            m = json.loads(line)
+            if _key(m["game_id"], m["t"], m["play"]) not in seen:
+                ms.append(m)
+    return ms
 OUT = ROOT / "reports" / "decentral" / "delay_tolerance"
 
 
@@ -44,9 +64,16 @@ def _game(args):
             return
         k = got.get(pid, 0)
         got[pid] = k + 1
+        path = PARTS / (_key(spec["game_id"], env.state.t, pid) + ".json")
+        if path.exists():  # done before a restart
+            out.append(json.loads(path.read_text()))
+            return
         m = run_moment(env, team, inst, rec, (spec["seed"] * 31 + len(out)) & 0x7FFFFFFF, n_role, n_task,
                        tasks=k < task_need.get(pid, 0))
         m["game_id"] = spec["game_id"]
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(m))
+        tmp.rename(path)
         out.append(m)
 
     play_game(spec, cb)
@@ -59,17 +86,24 @@ def collect(a) -> None:
 
     lib = load_library()
     DATA.parent.mkdir(parents=True, exist_ok=True)
-    counts = {p: 0 for p in lib}
-    tcounts = {p: 0 for p in lib}
-    if DATA.exists():
-        for line in DATA.read_text().splitlines():
-            m = json.loads(line)
-            counts[m["play"]] += 1
-            tcounts[m["play"]] += bool(m["task"])
+    PARTS.mkdir(parents=True, exist_ok=True)
+    for m in load_moments():  # move the older single file's moments into per-moment files
+        path = PARTS / (_key(m["game_id"], m["t"], m["play"]) + ".json")
+        if not path.exists():
+            path.write_text(json.dumps(m))
+
+    def recount():
+        c, tc = {p: 0 for p in lib}, {p: 0 for p in lib}
+        for m in load_moments():
+            c[m["play"]] += 1
+            tc[m["play"]] += bool(m["task"])
+        return c, tc
+
+    counts, tcounts = recount()
     done = set(DONE.read_text().split()) if DONE.exists() else set()
     games = [g for g in recorded_games(a.max_games) if g["game_id"] not in done]
     t0 = time.time()
-    with mp.get_context("fork").Pool(a.workers) as pool, open(DATA, "a") as fh, open(DONE, "a") as dfh:
+    with mp.get_context("fork").Pool(a.workers) as pool, open(DONE, "a") as dfh:
         i = 0
         while i < len(games):
             need = {p: a.moments - c for p, c in counts.items()}
@@ -84,14 +118,10 @@ def collect(a) -> None:
 
             jobs = [(g, share(need, j), share(tneed, j), a.per_game, a.role_replays, a.task_replays)
                     for j, g in enumerate(batch)]
-            for gid, ms in pool.imap_unordered(_game, jobs):
-                for m in ms:
-                    fh.write(json.dumps(m) + "\n")
-                    counts[m["play"]] += 1
-                    tcounts[m["play"]] += bool(m["task"])
-                fh.flush()
+            for gid, _ms in pool.imap_unordered(_game, jobs):
                 dfh.write(gid + "\n")
                 dfh.flush()
+            counts, tcounts = recount()
             short = {p: c for p, c in counts.items() if c < a.moments}
             print(f"{i} games, {sum(counts.values())} moments, {time.time() - t0:.0f}s; "
                   f"{len(short)} plays short: {dict(sorted(short.items(), key=lambda x: x[1])[:6])}", flush=True)
@@ -103,7 +133,7 @@ def report(a) -> None:
 
     from soccersim.decentral.delay import DELAYS, summarise
 
-    ms = [json.loads(line) for line in DATA.read_text().splitlines()]
+    ms = load_moments()
     by: dict[str, list] = {}
     for m in ms:
         by.setdefault(m["play"], []).append(m)
