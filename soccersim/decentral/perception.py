@@ -102,6 +102,8 @@ class TeamPerception:
 
     def believed_state(self, state: MatchState, k: int) -> MatchState:
         """A state built from our player ``k``'s (index 0..10 within the team) picture."""
+        if not self.ready:
+            self._init(state)
         b = copy.copy(state)
         b.pos = self.est_pos[k].copy()
         b.vel = self.est_vel[k].copy()

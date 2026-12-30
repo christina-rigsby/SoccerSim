@@ -80,10 +80,14 @@ def claim(inst: PlayInstance, p: int, role: str) -> None:
 
 class SensingTeam(DecentralTeam):
     def __init__(self, library: dict, recognizer: str | Path | None = REC_PATH, d_path: Path = D_PATH,
-                 consensus_overrides: dict | None = None, **kw: Any) -> None:
+                 consensus_overrides: dict | None = None, list_len: int = 6, delay_aware: bool = True,
+                 **kw: Any) -> None:
         super().__init__(library, perfect_view=False, **kw)
         self.ccfg = {**self.cfg["consensus"], **(consensus_overrides or {})}
-        self.D = _load_json(d_path)
+        # Design choices: how many plays a call carries; whether rules 2 and 4 use the delay tolerances
+        # (without them every role is taken to tolerate any delay: r = 1, deadline 1.5 s).
+        self.list_len = int(list_len)
+        self.D = _load_json(d_path) if delay_aware else {}
         self.rec = _recognizer(recognizer)
         pre = _load_json(PRE_PATH)
         self.thresh_u = pre.get("thresh_u", {"defence": 0.002, "offence": 0.002})
@@ -172,7 +176,7 @@ class SensingTeam(DecentralTeam):
         # Calls go out (synchronously, before anyone chooses).
         for p, (evals, urg, mode) in per_player.items():
             if urg > self.thresh_u[mode]:
-                lst = cons.ranked(evals)[:6]
+                lst = cons.ranked(evals)[:self.list_len]
                 prev = self.call_hist.get(p)
                 if prev is None or prev[0] != lst[:3] or st.t - prev[1] > 2.0:
                     self.relay.originate(p, {"call": cons.Call(p, urg, lst, st.t)}, st.pos, st.t)
@@ -192,7 +196,8 @@ class SensingTeam(DecentralTeam):
             out[p] = {"play": pick, "rule": rule, "leader": leader, "u": round(urg, 5),
                       "belief": max(bel[k].items(), key=lambda x: x[1])[0] if bel[k] else None}
             self.act(p, pick, {e.play: e for e in evals}, view)
-        self.trace.append({"t": round(st.t, 2), "players": out})
+        cc = self.central_check(view, "")
+        self.trace.append({"t": round(st.t, 2), "players": out, "central": cc.get("central_pick")})
 
     def act(self, p: int, pick: str | None, evals: dict[str, cons.PlayEval], view: TeamView) -> None:
         self.choice[p] = pick

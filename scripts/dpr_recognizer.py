@@ -176,6 +176,24 @@ def report(a) -> None:
                 conf = float(np.mean(P[sel].max(1)))
                 rows[str(o)] = {"n": int(sel.sum()), "acc": acc, "group": grp, "conf": conf}
             res[f"{view}/{target}"] = rows
+            if view == "degraded" and target == "soft":
+                # Catch-on time per play (used by the sensing team's rules 2 and 4): the first offset at
+                # which the mean belief in the running play reaches the confidence threshold.
+                from soccersim.config import load_config
+
+                conf_t = load_config("decentral")["consensus"]["confidence"]
+                catch = {}
+                for y in np.unique(Y[OFF >= 0]):
+                    if y >= len(pi):
+                        continue
+                    t_c = None
+                    for o in OFFSETS:
+                        sel = (OFF == o) & (Y == y)
+                        if sel.sum() >= 3 and float(P[sel, y].mean()) >= conf_t:
+                            t_c = o
+                            break
+                    catch[names[y]] = t_c if t_c is not None else 4.0
+                res["catch_on_s"] = catch
             if view == "degraded" and target == "exact":
                 sel = OFF >= 0
                 conf_pairs: dict = {}
@@ -190,7 +208,7 @@ def report(a) -> None:
     lines += ["| View | Target | " + " | ".join(f"{o} s" for o in OFFSETS) + " | Random times |",
               "|---|---|" + "---|" * (len(OFFSETS) + 1)]
     for key, rows in res.items():
-        if "/" not in key:
+        if "/" not in key or not isinstance(rows, dict) or key == "catch_on_s":
             continue
         view, target = key.split("/")
         cells = [f"{rows[str(o)]['acc']:.0%} / {rows[str(o)]['group']:.0%} / {rows[str(o)]['conf']:.2f}"
@@ -199,8 +217,11 @@ def report(a) -> None:
     lines += ["", "Cells: accuracy / within group / mean confidence.\n", "## Plays most often confused "
               "(degraded view, exact target, after the start)\n", "| Running play | Taken for | Count |",
               "|---|---|---|"] + [f"| {a_} | {b_} | {c} |" for a_, b_, c in res["confused"]]
-    lines += ["", "## Accuracy 1 s after the start, per play (degraded, exact)\n", "| Play | Accuracy |", "|---|---|"]
-    lines += [f"| {p} | {v:.0%} |" for p, v in sorted(res["per_play_acc_1s"].items(), key=lambda x: -x[1])]
+    lines += ["", "## Per play: accuracy 1 s after the start (degraded, exact) and catch-on time (degraded, soft: first "
+              "offset at which the mean belief in the running play reaches the confidence threshold; 4 = never "
+              "within 3 s)\n", "| Play | Accuracy at 1 s | Catch-on (s) |", "|---|---|---|"]
+    lines += [f"| {p} | {v:.0%} | {res['catch_on_s'].get(p, '—')} |"
+              for p, v in sorted(res["per_play_acc_1s"].items(), key=lambda x: -x[1])]
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "recognizer.json").write_text(json.dumps(res, indent=1))
     (OUT / "README.md").write_text("\n".join(lines) + "\n")

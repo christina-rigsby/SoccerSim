@@ -80,7 +80,7 @@ class DecentralTeam:
         self._close_ended(view)
 
     def coordinate(self, view: TeamView, restart_fired: bool) -> None:
-        raise NotImplementedError
+        """No coordination (the base team): nobody starts a play; every player on its own defaults."""
 
     def team_directives(self, view: TeamView):
         return team_directives(view, [p for p in self.live if not p.ended])
@@ -96,7 +96,21 @@ class DecentralTeam:
 
     # -- plays and players -----------------------------------------------------------------------
 
+    def central_check(self, view: TeamView, play_id: str) -> dict[str, Any]:
+        """The central system's pick on the true picture now, and the central value of ``play_id``."""
+        true = TeamView(view.state, self.team, view.ctx)
+        cands = [c for c in self.ranker.rank(true, list(self.library.values())) if c.feasible]
+        if not cands:
+            return {}
+        best = max(cands, key=lambda c: c.score)
+        mine = next((c.score for c in cands if c.play.id == play_id), None)
+        out = {"central_pick": best.play.id, "central_value": round(float(best.score), 5)}
+        if mine is not None:
+            out["true_value"] = round(float(mine), 5)
+        return out
+
     def start_play(self, inst: PlayInstance, view: TeamView, how: dict[str, Any]) -> PlayInstance:
+        how = {**how, **self.central_check(view, inst.play.id)}
         inst.unaware = {int(p) for p in self.players}
         inst.t_call = view.t
         inst.call_info = how
