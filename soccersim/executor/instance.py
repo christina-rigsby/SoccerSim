@@ -61,6 +61,14 @@ class PlayInstance:
         self.epv_start = view.epv()
         self.epv_end: float | None = None
         self.labels: dict[int, str] = {}
+        # Decentralized coordination (decentralized play recognition study): players in
+        # ``unaware`` do not (yet) know this play is on, so they act on their own defaults; a
+        # task (step, actor) in ``task_delay`` starts that many seconds after it would have.
+        self.unaware: set[int] = set()
+        self.aware_t: dict[int, float] = {}
+        self.task_delay: dict[str, float] = {}
+        self.pending: list[tuple[float, str, Action]] = []
+        self.task_log: list[dict[str, Any]] = []  # every task issued: key, planned and actual start
         for role, players in binding.items():
             for p in players:
                 self.labels[p] = role
@@ -73,7 +81,22 @@ class PlayInstance:
 
     @property
     def bound_players(self) -> set[int]:
-        return {p for ps in self.binding.values() for p in ps}
+        return {p for ps in self.binding.values() for p in ps} - self.unaware
+
+    def make_aware(self, players, t: float) -> None:
+        """These players now know the play is on and start acting in it."""
+        for p in players:
+            if p in self.unaware:
+                self.unaware.discard(p)
+                self.aware_t[p] = t
+
+    @staticmethod
+    def task_key(step_id: str, a: Action) -> str:
+        if a.role is not None:
+            return f"{step_id}:{a.role}"
+        if a.actor == "ball_holder":
+            return f"{step_id}:ball_holder"
+        return f"{step_id}:nearest:{a.actor['nearest_to_ball_in']}"
 
     def evaluator(self, view: TeamView, level: str = "step", actor: int = -1) -> Evaluator:
         default_tick = self.tick_start if level == "play" else (
@@ -159,9 +182,27 @@ class PlayInstance:
         else:
             actions = list(step.actions or [])
         for a in actions:
-            self._issue(a, view)
+            key = self.task_key(step.id, a)
+            d = self.task_delay.get(key, 0.0)
+            if d > 0:
+                self.pending.append((view.t + d, key, a))
+            else:
+                self._issue(a, view, key)
 
-    def _issue(self, a: Action, view: TeamView) -> None:
+    def _release_pending(self, view: TeamView) -> None:
+        if not self.pending:
+            return
+        keep = []
+        for rel, key, a in self.pending:
+            if view.t >= rel - 1e-9:
+                self._issue(a, view, key, planned=rel - self.task_delay.get(key, 0.0))
+            else:
+                keep.append((rel, key, a))
+        self.pending = keep
+
+    def _issue(self, a: Action, view: TeamView, key: str = "", planned: float | None = None) -> None:
+        self.task_log.append({"key": key, "planned_t": round(view.t if planned is None else planned, 2),
+                              "issued_t": round(view.t, 2)})
         if a.role is not None:
             players = self.binding.get(a.role, [])
             self.actions[a.role] = ActiveAction(a, list(players), a.role)
@@ -197,8 +238,9 @@ class PlayInstance:
         self.step_eligible_tick = view.tick
         self.step_start_t = None
         self.step_start_tick = None
-        # Dynamic actors are bound per step.
+        # Dynamic actors are bound per step; tasks held back for the step just left are dropped.
         self.dynamic.clear()
+        self.pending = []
 
     def _on_timeout(self, view: TeamView) -> None:
         ot = self.step.on_timeout
@@ -210,6 +252,7 @@ class PlayInstance:
             self._advance(view, ot.split(":", 1)[1])
 
     def _directives(self, view: TeamView) -> dict[int, Directive]:
+        self._release_pending(view)
         out: dict[int, Directive] = {}
         ev = self.evaluator(view)
         marked: set[int] = set()
@@ -219,6 +262,8 @@ class PlayInstance:
                 group = self.binding.get(aa.role, []) if self.play_role_is_group(aa.role) else []
                 ctx = ControllerCtx(view, ev, view.ctx.sim, aa.role, group, marked, self.role_targets)
                 for p in aa.players:
+                    if p in self.unaware:
+                        continue  # does not know the play yet: acts on its own defaults
                     mem = aa.mem.setdefault(p, {})
                     if mem.get("done"):
                         out[p] = Directive(view.pos[p].copy(), 0.0, label="hold")
