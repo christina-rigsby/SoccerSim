@@ -27,8 +27,11 @@ from .instincts import carrier_instinct, off_ball_targets
 from .shooting import shot_is_on
 
 
-def team_directives(view: TeamView, active: PlayInstance | None) -> dict[int, Directive]:
+def team_directives(view: TeamView, active: PlayInstance | list[PlayInstance] | None) -> dict[int, Directive]:
+    """``active``: the team's play, or several plays running at once (a decentralized team whose
+    players have not all heard the same call: each play directs only the players aware of it)."""
     state = view.state
+    plays = [p for p in (active if isinstance(active, list) else [active]) if p is not None]
     team = view.team
     shape_cfg = view.ctx.formations["shape"]
     out: dict[int, Directive] = {}
@@ -46,11 +49,14 @@ def team_directives(view: TeamView, active: PlayInstance | None) -> dict[int, Di
         return out
 
     play_dirs: dict[int, Directive] = {}
-    if active is not None and not active.ended:
-        play_dirs = active.tick(view)
-        out.update(play_dirs)
-
-    bound = active.bound_players if active is not None and not active.ended else set()
+    bound: set[int] = set()
+    for inst in plays:
+        if not inst.ended:
+            d_inst = inst.tick(view)
+            play_dirs.update({p: d for p, d in d_inst.items() if p not in play_dirs})
+            if not inst.ended:
+                bound |= inst.bound_players
+    out.update(play_dirs)
 
     # Defaults for unbound players.
     gk = state.gk(team)

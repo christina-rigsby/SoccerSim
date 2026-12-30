@@ -1,0 +1,47 @@
+# Decentralized play recognition study (docs/studies/decentralized_play_recognition/).
+# Every value here is a design choice or study parameter; the tests vary them one at a time.
+
+# Each player's own picture of the pitch (soccersim/decentral/perception.py). The baseline is one
+# sight distance; the follow-on information study varies these dials.
+perception:
+  sight_m: 30.0            # players further than this are not seen (remembered instead)
+  pos_noise_per_m: 0.03    # position error (sd, m) per metre of distance to the seen player
+  vel_noise_per_m: 0.04    # velocity error (sd, m/s) per metre
+  ball_noise_per_m: 0.01   # the ball is always seen; its error per metre
+  noise_rho: 0.9           # tick-to-tick correlation of the errors (errors drift, not jitter)
+  extrapolate_s: 1.0       # an unseen player is assumed to keep moving for this long, then to stop
+  cap_learn_tau_s: 30.0    # opponent capabilities: belief moves from the position's typical
+                           # profile to the truth with time in view, 1 - exp(-seen / tau)
+
+# Danger, weakness and urgency (soccersim/decentral/urgency.py).
+urgency:
+  horizon_s: 3.0           # t_h
+  pass_tau_s: 3.0          # P(a pass within t_h) = 1 - exp(-t_h / pass_tau_s)
+  engage_sigma_s: 0.4      # who engages whom: softmax over -time-to-reach / sigma
+  thresh_u_quantile: 0.70  # thresh_u = this quantile of urgency in the recorded games (top 30%)
+
+# Communication (soccersim/decentral/comms.py): calls go to the k nearest teammates; every player
+# holding a call relays it to its own k nearest every f seconds (each player's clock has its own
+# phase). Messages can be lost with probability ``loss``.
+comms:
+  k: 3
+  f: 0.5
+  latency_s: 0.0
+  loss: 0.0
+
+# Play calling without sensing (soccersim/decentral/caller.py).
+caller:
+  designated: CM           # slot kind of the designated caller (the most central one); or "ball_holder"
+  hold_down_s: 0.0         # a new call cannot replace a recent one for this long (design choice)
+
+# Consensus with sensing (soccersim/decentral/consensus.py).
+consensus:
+  thresh_d: 0.2
+  delta: 0.02
+  tau: 0.10                # urgencies within 10% of the highest count as tied
+  thresh_g: 0.2
+  s_tol: 0.10
+  switch_margin: 0.02      # the ranking's preemption margin
+  gate_samples: 4          # belief samples used to estimate each gate's probability
+  rescore_s: 0.5           # how often each player re-scores the plays (cost; beliefs update every tick)
+  confidence: 0.6          # recognizer belief needed to count a teammate as committed to a play

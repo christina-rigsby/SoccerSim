@@ -1,0 +1,47 @@
+# Sets up wide_overlap_cross: the wide player has the ball on the wing in their half, but the
+# overlapping full-back is more than 20 m away (that play's trigger), so it cannot be called yet.
+id: reposition_overlap_runner
+name: Bring the overlapping full-back up
+version: 1
+phase: in_possession
+objective: progress_ball
+strategy: wide_overload
+sets_up: wide_overlap_cross
+roles:
+- id: R1
+  desc: Wide player on the ball, shielding
+  hints: [W_near, FB_near]
+  requires: {dribbling: 0.4, passing: 0.4}
+  starts_with_ball: true
+- id: R2
+  desc: Full-back running up to overlap
+  hints: [FB_near]
+  requires: {pace: 0.5, stamina: 0.4}
+triggers:
+  all:
+  - possession: us
+  - has_ball: R1
+  - ball_in_zone: [mid_opp.near_wing, final_third.near_wing]
+  - not: {dist: {a: role:R2, b: role:R1, lt: 20}}
+  - count_in_zone: {team: them, zone: final_third.near_wing, le: 2}
+hard_constraints:
+- not: {pressure_on: {ref: role:R1, lt: 2.5}}
+steps:
+- id: s1
+  actions:
+  - {role: R1, type: carry, to: {anchor: ball, offset: [1, 0]}, speed: jog, protect: true}
+  - {role: R2, type: run_to, to: {anchor: ball, offset: [-6, 4]}, speed: max}
+  done_when:
+    any:
+    - dist: {a: role:R2, b: role:R1, lt: 15}
+    - event: possession_lost
+    - event: ball_out
+  timeout_s: 4
+  on_timeout: abort
+success:
+  all: [{possession: us}, {dist: {a: role:R2, b: role:R1, lt: 20}}]
+abort:
+  any: [{event: possession_lost}, {event: ball_out}, {pressure_on: {ref: role:R1, lt: 1.5}}]
+max_duration_s: 5
+cooldown_s: 8
+soft_hints: {risk: 0.15, chain_depth: 1, tempo: medium}

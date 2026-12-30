@@ -176,8 +176,12 @@ class MatchEnv:
 
         views = {tm: TeamView(state, tm, self.ctx, active_plays=active) for tm in (0, 1)}
 
-        # 2. Close finished plays; decide.
+        # 2. Close finished plays; decide. A team with its own loop (a decentralized team,
+        # soccersim/decentral/) runs it here instead: it tracks its own plays every tick.
         for tm in (0, 1):
+            if getattr(policies[tm], "own_loop", False):
+                policies[tm].tick(views[tm], restart_fired)
+                continue
             inst = active[tm]
             reason = ""
             if inst is None or inst.ended:
@@ -221,7 +225,10 @@ class MatchEnv:
         ball_cmd: BallCommand | None = None
         for tm in (0, 1):
             v = views[tm]
-            dirs = team_directives(v, active[tm])
+            if getattr(policies[tm], "own_loop", False):
+                dirs = policies[tm].team_directives(v)
+            else:
+                dirs = team_directives(v, active[tm])
             if active[tm] is not None and active[tm].ended:
                 self._close(active[tm], policies[tm], result, v)
                 active[tm] = None
@@ -275,6 +282,9 @@ class MatchEnv:
         active, policies, result = L.active, L.policies, L.result
         views = {tm: TeamView(state, tm, self.ctx, active_plays=active) for tm in (0, 1)}
         for tm in (0, 1):
+            if getattr(policies[tm], "own_loop", False):
+                policies[tm].finish_episode(views[tm], result)
+                continue
             if active[tm] is not None and not active[tm].ended:
                 active[tm].end("timeout" if L.end_cause == "time_limit" else end_cause_to_reason(L.end_cause),
                                views[tm])

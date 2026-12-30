@@ -86,6 +86,17 @@ class RankingPolicy:
 
     # -- ranking --------------------------------------------------------------------------
 
+    def setup_value(self, play: Play, obs: TeamView, side: float) -> float | None:
+        """A repositioning play's value: the score of the play it sets up as if in shape (its
+        triggers and hard gates not checked), or None if that play cannot be staffed."""
+        target = self.library.get(play.sets_up)
+        if target is None or in_cooldown(target, self.cooldowns, obs.t):
+            return None
+        asg = assign(target, obs, side, self.cfg)
+        if not asg.feasible:
+            return None
+        return score_play(target, obs, asg, self.cfg, self.critic, self.style.get(target.id, 0.0))[0]
+
     def evaluate(self, play: Play, obs: TeamView, side: float) -> Candidate:
         asg = assign(play, obs, side, self.cfg)
         if not asg.feasible:
@@ -96,7 +107,12 @@ class RankingPolicy:
         failed = hard_gate(play, ev)
         if failed:
             return Candidate(play, False, failed, assignment=asg, side=side)
-        score, comp = score_play(play, obs, asg, self.cfg, self.critic, self.style.get(play.id, 0.0))
+        setup = None
+        if play.sets_up:
+            setup = self.setup_value(play, obs, side)
+            if setup is None:
+                return Candidate(play, False, "set-up play not staffable", assignment=asg, side=side)
+        score, comp = score_play(play, obs, asg, self.cfg, self.critic, self.style.get(play.id, 0.0), setup)
         return Candidate(play, True, "", score, comp, asg, side)
 
     def rank(self, obs: TeamView, plays: list[Play]) -> list[Candidate]:

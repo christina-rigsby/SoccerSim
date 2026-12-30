@@ -105,6 +105,10 @@ class Play(_Strict):
     cooldown_s: float = Field(default=0.0, ge=0)
     soft_hints: SoftHints = Field(default_factory=SoftHints)
     source: Literal["library", "generated", "promoted"] = "library"
+    # A repositioning play moves players into the shape another play needs (decentralized play
+    # recognition study): it is valued at that play's value once in shape, minus its own risk and
+    # assignment cost (soccersim/ranking/selector.py).
+    sets_up: str | None = None
     # Provenance for generated / promoted plays (spec §11 promotion pipeline).
     provenance: dict[str, Any] | None = None
 

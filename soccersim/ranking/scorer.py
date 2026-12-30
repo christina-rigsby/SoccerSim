@@ -26,10 +26,15 @@ def score_play(
     cfg: dict,
     critic: CriticFn | None = None,
     style_bonus: float = 0.0,
+    setup_value: float | None = None,
 ) -> tuple[float, dict[str, float]]:
     pen = cfg["penalties"]
     comp: dict[str, float] = {}
-    comp["graph"] = graph_path_value(play, view.score_diff, view.minute, cfg)
+    if setup_value is not None:
+        # A repositioning play: the set-up play's value once in shape replaces the path value.
+        comp["setup"] = float(setup_value)
+    else:
+        comp["graph"] = graph_path_value(play, view.score_diff, view.minute, cfg)
     comp["risk"] = -pen["risk"] * play.soft_hints.risk
     comp["fatigue"] = -pen["fatigue"] * asg.fatigue
     comp["tactical_fit"] = -pen["tactical_fit"] * asg.hint_cost

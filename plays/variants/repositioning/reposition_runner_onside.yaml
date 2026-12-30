@@ -1,0 +1,46 @@
+# Sets up through_ball_behind_high_line: the passer has time and their line is high, but the
+# runner is offside (that play's hard gate), so the runner checks back onside first.
+id: reposition_runner_onside
+name: Runner checks back onside
+version: 1
+phase: in_possession
+objective: progress_ball
+strategy: exploit_depth
+sets_up: through_ball_behind_high_line
+roles:
+- id: R1
+  desc: Passer facing forward, holding
+  hints: [CM, AM, DM, CB_near]
+  requires: {passing: 0.6, vision: 0.5}
+  starts_with_ball: true
+- id: R2
+  desc: Runner dropping onside
+  hints: [ST, W_near, W_far]
+  requires: {pace: 0.65}
+triggers:
+  all:
+  - possession: us
+  - has_ball: R1
+  - ball_in_zone: [mid_own.*, mid_opp.*]
+  - line_height: {line: opp_last_line, gt: 35}
+  - pressure_on: {ref: role:R1, gt: 3}
+  - not: {onside: R2}
+steps:
+- id: s1
+  actions:
+  - {role: R1, type: carry, to: {anchor: ball, offset: [0, 0]}, speed: jog, protect: true}
+  - {role: R2, type: run_to, to: {anchor: line:opp_last_line, offset: [-2, 0]}, speed: fast}
+  done_when:
+    any:
+    - onside: R2
+    - event: possession_lost
+    - event: ball_out
+  timeout_s: 3
+  on_timeout: abort
+success:
+  all: [{possession: us}, {onside: R2}]
+abort:
+  any: [{event: possession_lost}, {event: ball_out}, {pressure_on: {ref: role:R1, lt: 1.5}}]
+max_duration_s: 4
+cooldown_s: 8
+soft_hints: {risk: 0.1, chain_depth: 1, tempo: medium}
