@@ -103,28 +103,38 @@ def collect(a) -> None:
     done = set(DONE.read_text().split()) if DONE.exists() else set()
     games = [g for g in recorded_games(a.max_games) if g["game_id"] not in done]
     t0 = time.time()
+    # Keep every worker busy: start a new game as soon as one finishes. Each game is given what is
+    # still needed of each play (at most per_game) minus what games in progress already hold.
     with mp.get_context("fork").Pool(a.workers) as pool, open(DONE, "a") as dfh:
+        inflight: dict = {}
         i = 0
-        while i < len(games):
-            need = {p: a.moments - c for p, c in counts.items()}
-            if all(v <= 0 for v in need.values()):
+        while i < len(games) or inflight:
+            while i < len(games) and len(inflight) < a.workers:
+                held = {p: sum(q[0].get(p, 0) for q in inflight.values()) for p in counts}
+                theld = {p: sum(q[1].get(p, 0) for q in inflight.values()) for p in counts}
+                need = {p: max(0, min(a.per_game, a.moments - counts[p] - held[p])) for p in counts}
+                if not any(need.values()) and not inflight:
+                    i = len(games)
+                    break
+                if not any(need.values()):
+                    break
+                tneed = {p: max(0, min(a.per_game, a.task_moments - tcounts[p] - theld[p])) for p in counts}
+                g = games[i]
+                i += 1
+                job = (g, need, tneed, a.per_game, a.role_replays, a.task_replays)
+                inflight[pool.apply_async(_game, (job,))] = (need, tneed)
+            if not inflight:
                 break
-            tneed = {p: a.task_moments - c for p, c in tcounts.items()}
-            batch = games[i:i + a.workers * 2]
-            i += len(batch)
-            # Share each play's remaining need across the batch, so parallel games do not overshoot it.
-            def share(nd, j, b=len(batch)):
-                return {p: max(v, 0) // b + (j < max(v, 0) % b) for p, v in nd.items()}
-
-            jobs = [(g, share(need, j), share(tneed, j), a.per_game, a.role_replays, a.task_replays)
-                    for j, g in enumerate(batch)]
-            for gid, _ms in pool.imap_unordered(_game, jobs):
+            time.sleep(1.0)
+            for r in [r for r in inflight if r.ready()]:
+                gid, _ms = r.get()
+                del inflight[r]
                 dfh.write(gid + "\n")
                 dfh.flush()
-            counts, tcounts = recount()
-            short = {p: c for p, c in counts.items() if c < a.moments}
-            print(f"{i} games, {sum(counts.values())} moments, {time.time() - t0:.0f}s; "
-                  f"{len(short)} plays short: {dict(sorted(short.items(), key=lambda x: x[1])[:6])}", flush=True)
+                counts, tcounts = recount()
+                short = {p: c for p, c in counts.items() if c < a.moments}
+                print(f"{i} games, {sum(counts.values())} moments, {time.time() - t0:.0f}s; "
+                      f"{len(short)} plays short: {dict(sorted(short.items(), key=lambda x: x[1])[:6])}", flush=True)
     print("collect done", flush=True)
 
 
