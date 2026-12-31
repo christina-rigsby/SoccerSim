@@ -5,8 +5,9 @@ same answer; differences come from differing pictures. :func:`evaluate_player` a
 to one player's view and returns its ranked list (and, for the step 2 tables, which rule removed
 which play); :func:`choose` applies rules 5-7 to the calls the player has heard.
 
-1. **Hard gates.** For each play, the probability of each gate being met (phase, cooldown, staffing,
-   triggers, each hard constraint), estimated over ``gate_samples`` samples of the player's
+1. **Hard gates.** For each play, the probability of each gate being met (phase, cooldown and
+   staffing on the player's own estimate; triggers and each hard constraint, with that staffing),
+   estimated over ``gate_samples`` samples of the player's
    uncertain picture (its estimate plus noise as large as its own position error: a seen player's
    error grows with distance, an unseen one's with the time since it was seen). A play with any
    gate at probability zero is dropped.
@@ -105,31 +106,27 @@ def gate_probs(play, views: list[TeamView], cooldowns: dict, cfg: dict, running:
     For a play already running (``running``) only phase and staffing are gates: its triggers and hard
     constraints were start conditions, met when it started (the central system does not re-check
     them either), and its cooldown starts when it ends."""
-    hits: dict[str, float] = {}
-    first_asg = None
-    for i, v in enumerate(views):
-        phase_ok = play.phase in phases_for(v)
-        g = {"phase": phase_ok, "cooldown": running or not in_cooldown(play, cooldowns, v.t)}
-        side = v.side_from_ball()
-        asg = assign(play, v, side, cfg) if phase_ok else None
-        g["staffing"] = bool(asg is not None and asg.feasible)
-        if i == 0:
-            first_asg = (asg, side)
-        if running:
-            pass
-        elif g["staffing"]:
-            ev = Evaluator(v, asg.binding, side, event_default_tick=v.tick, play_start_t=v.t, step_start_t=v.t)
-            g["triggers"] = bool(ev.pred(play.triggers))
-            for j, hc in enumerate(play.hard_constraints):
-                g[f"hard{j}"] = bool(ev.pred(hc))
-        else:
-            g["triggers"] = False
-            for j in range(len(play.hard_constraints)):
-                g[f"hard{j}"] = False
-        for key, ok in g.items():
-            hits[key] = hits.get(key, 0.0) + float(ok)
+    v0 = views[0]
+    side = v0.side_from_ball()
+    phase_ok = play.phase in phases_for(v0)            # possession: the same in every sample
+    cool_ok = running or not in_cooldown(play, cooldowns, v0.t)
+    if not (phase_ok and cool_ok):
+        return {"phase": float(phase_ok), "cooldown": float(cool_ok)}, (None, side)
+    # Staffing on the player's own estimate; the assignment found there is used on every sample
+    # (the samples test whether the conditions hold with those players, not a fresh assignment).
+    asg = assign(play, v0, side, cfg)
+    if asg is None or not asg.feasible:
+        return {"phase": 1.0, "cooldown": 1.0, "staffing": 0.0}, (asg, side)
+    hits: dict[str, float] = {"phase": 1.0, "cooldown": 1.0, "staffing": 1.0}
+    if running:
+        return hits, (asg, side)
     n = len(views)
-    return {k: v / n for k, v in hits.items()}, first_asg
+    for v in views:
+        ev = Evaluator(v, asg.binding, side, event_default_tick=v.tick, play_start_t=v.t, step_start_t=v.t)
+        hits["triggers"] = hits.get("triggers", 0.0) + float(bool(ev.pred(play.triggers))) / n
+        for j, hc in enumerate(play.hard_constraints):
+            hits[f"hard{j}"] = hits.get(f"hard{j}", 0.0) + float(bool(ev.pred(hc))) / n
+    return hits, (asg, side)
 
 
 def _p_reach(travel: float, deadline: float, sd: float = 0.3) -> float:

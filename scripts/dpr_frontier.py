@@ -95,6 +95,9 @@ def make_team(team: str, k: int, f: float, seed: int, extra: dict):
 
 def _game(args):
     team, k, f, spec, extra, cell = args
+    import torch
+
+    torch.set_num_threads(1)  # one thread per worker: the pool already uses every core
     from soccersim.decentral.delay import load_D
     from soccersim.decentral.metrics import play_metrics, trace_classes
     from soccersim.decentral.moments import play_game
