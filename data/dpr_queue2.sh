@@ -3,12 +3,12 @@
 cd "$(dirname "$0")/.."
 until grep -q DPR_DELAY_DONE data/dpr_queue.log && [ -f reports/decentral/preconditions/preconditions.json ]; do sleep 120; done
 echo "== step 4 recognizer: $(date +%T)"
-python scripts/dpr_recognizer.py record --train-games 600 --test-games 120 --workers 4 || exit 1
+[ -f reports/decentral/recognizer/README.md ] || python scripts/dpr_recognizer.py record --train-games 600 --test-games 120 --workers 4 || exit 1
 python scripts/dpr_recognizer.py train --epochs 6 --workers 4 --threads 4 || exit 1
-python scripts/dpr_recognizer.py report --workers 4 --threads 4 || exit 1
+[ -f reports/decentral/recognizer/README.md ] || python scripts/dpr_recognizer.py report --workers 4 --threads 4 || exit 1
 echo "DPR_RECOGNIZER_DONE $(date +%T)"
 echo "== step 2 consensus tables: $(date +%T)"
-python scripts/dpr_consensus_tables.py --games 40 --workers 4 || exit 1
+[ -f reports/decentral/consensus/README.md ] || python scripts/dpr_consensus_tables.py --games 40 --workers 4 || exit 1
 echo "DPR_CONSENSUS_DONE $(date +%T)"
 echo "== step 3 frontier: $(date +%T)"
 python scripts/dpr_frontier.py run --team central --games 40 || exit 1

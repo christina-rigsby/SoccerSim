@@ -1,0 +1,324 @@
+{
+ "degraded/exact": {
+  "0.2": {
+   "n": 2932,
+   "acc": 0.6886084583901774,
+   "group": 0.6950886766712142,
+   "conf": 0.7052438259124756
+  },
+  "0.5": {
+   "n": 2854,
+   "acc": 0.7561317449194114,
+   "group": 0.7592852137351086,
+   "conf": 0.7569332718849182
+  },
+  "1.0": {
+   "n": 2721,
+   "acc": 0.7743476662991547,
+   "group": 0.7794928335170893,
+   "conf": 0.7767059803009033
+  },
+  "2.0": {
+   "n": 2312,
+   "acc": 0.7880622837370242,
+   "group": 0.7906574394463668,
+   "conf": 0.7760545015335083
+  },
+  "3.0": {
+   "n": 1576,
+   "acc": 0.7671319796954315,
+   "group": 0.7690355329949239,
+   "conf": 0.7619251012802124
+  },
+  "-1.0": {
+   "n": 3600,
+   "acc": 0.75,
+   "group": 0.7538888888888889,
+   "conf": 0.7726529836654663
+  }
+ },
+ "confused": [
+  [
+   "counterpress_five_seconds",
+   "mid_block_compact",
+   91
+  ],
+  [
+   "switch_of_play",
+   "winger_checks_short",
+   85
+  ],
+  [
+   "recycle_possession",
+   "winger_checks_short",
+   84
+  ],
+  [
+   "winger_checks_short",
+   "fullback_outlet_bounce",
+   75
+  ],
+  [
+   "recycle_possession",
+   "gen_94f04338a8",
+   70
+  ],
+  [
+   "long_ball_to_target",
+   "fullback_outlet_bounce",
+   68
+  ],
+  [
+   "recycle_possession",
+   "fullback_outlet_bounce",
+   67
+  ],
+  [
+   "recycle_possession",
+   "switch_of_play",
+   66
+  ],
+  [
+   "fullback_outlet_bounce",
+   "long_ball_to_target",
+   62
+  ],
+  [
+   "pivot_drop_back_three",
+   "fullback_outlet_bounce",
+   61
+  ],
+  [
+   "one_two_wall_pass",
+   "recycle_possession",
+   60
+  ],
+  [
+   "recycle_possession",
+   "wide_overlap_cross",
+   60
+  ],
+  [
+   "third_man_combination",
+   "recycle_possession",
+   55
+  ],
+  [
+   "cb_carry_into_midfield",
+   "fullback_outlet_bounce",
+   54
+  ],
+  [
+   "recycle_possession",
+   "one_two_wall_pass",
+   52
+  ],
+  [
+   "fullback_outlet_bounce",
+   "winger_checks_short",
+   52
+  ],
+  [
+   "fullback_outlet_bounce",
+   "cb_carry_into_midfield",
+   49
+  ],
+  [
+   "pivot_drop_back_three",
+   "cb_carry_into_midfield",
+   49
+  ],
+  [
+   "recycle_possession",
+   "cb_carry_into_midfield",
+   46
+  ],
+  [
+   "long_ball_to_target",
+   "gen_a05b691027",
+   43
+  ]
+ ],
+ "per_play_acc_1s": {
+  "build_out_short_goal_kick": 1.0,
+  "cb_carry_into_midfield": 0.8095238095238095,
+  "counterpress_five_seconds": 0.6987951807228916,
+  "direct_counterattack": 0.7959183673469388,
+  "edge_of_box_shot": 0.9009009009009009,
+  "fullback_outlet_bounce": 0.7708333333333334,
+  "gen_5fa1f3645f": 0.0,
+  "gen_6cd6536e86": 0.4230769230769231,
+  "gen_7ae398e5e4": 0.0,
+  "gen_7b767b3b49": 0.8585858585858586,
+  "gen_7ed866b92a": 0.3125,
+  "gen_94f04338a8": 0.7941176470588235,
+  "gen_9f93f75d8f": 0.0,
+  "gen_a05b691027": 0.883495145631068,
+  "gen_a20edbb411": 0.0,
+  "gen_cf5c9636cf": 0.5882352941176471,
+  "gen_d0cee3c696": 0.0,
+  "gen_e9b1723f45": 0.7808219178082192,
+  "gen_edcabe7a8b": 0.0,
+  "high_press_sideline_trap": 0.6984126984126984,
+  "long_ball_to_target": 0.47058823529411764,
+  "low_block_box_protection": 1.0,
+  "mid_block_compact": 0.9885931558935361,
+  "one_two_wall_pass": 0.3673469387755102,
+  "pivot_drop_back_three": 0.30434782608695654,
+  "recycle_possession": 0.5559006211180124,
+  "switch_of_play": 0.6695652173913044,
+  "switch_through_keeper": 0.0,
+  "third_man_combination": 0.0,
+  "through_ball_behind_high_line": 0.0,
+  "wide_overlap_cross": 0.4,
+  "winger_checks_short": 0.7796610169491526
+ },
+ "degraded/soft": {
+  "0.2": {
+   "n": 2932,
+   "acc": 0.6882673942701227,
+   "group": 0.6954297407912687,
+   "conf": 0.6797655820846558
+  },
+  "0.5": {
+   "n": 2854,
+   "acc": 0.7613875262789068,
+   "group": 0.7648913805185704,
+   "conf": 0.7316883206367493
+  },
+  "1.0": {
+   "n": 2721,
+   "acc": 0.7754502021315692,
+   "group": 0.7802278574053657,
+   "conf": 0.7537962198257446
+  },
+  "2.0": {
+   "n": 2312,
+   "acc": 0.7815743944636678,
+   "group": 0.7854671280276817,
+   "conf": 0.756344199180603
+  },
+  "3.0": {
+   "n": 1576,
+   "acc": 0.7690355329949239,
+   "group": 0.7703045685279187,
+   "conf": 0.7461295127868652
+  },
+  "-1.0": {
+   "n": 3600,
+   "acc": 0.7636111111111111,
+   "group": 0.7663888888888889,
+   "conf": 0.7572932839393616
+  }
+ },
+ "catch_on_s": {
+  "build_out_short_goal_kick": 0.2,
+  "cb_carry_into_midfield": 2.0,
+  "counterpress_five_seconds": 0.2,
+  "direct_counterattack": 4.0,
+  "edge_of_box_shot": 0.5,
+  "fullback_outlet_bounce": 4.0,
+  "gen_5fa1f3645f": 4.0,
+  "gen_6cd6536e86": 4.0,
+  "gen_7ae398e5e4": 4.0,
+  "gen_7b767b3b49": 0.2,
+  "gen_7ed866b92a": 4.0,
+  "gen_94f04338a8": 1.0,
+  "gen_9f93f75d8f": 4.0,
+  "gen_a05b691027": 0.5,
+  "gen_a20edbb411": 4.0,
+  "gen_cf5c9636cf": 0.2,
+  "gen_d0cee3c696": 4.0,
+  "gen_e9b1723f45": 0.2,
+  "gen_edcabe7a8b": 4.0,
+  "high_press_sideline_trap": 2.0,
+  "long_ball_to_target": 4.0,
+  "low_block_box_protection": 0.2,
+  "mid_block_compact": 0.2,
+  "one_two_wall_pass": 4.0,
+  "pivot_drop_back_three": 4.0,
+  "recycle_possession": 4.0,
+  "switch_of_play": 4.0,
+  "switch_through_keeper": 4.0,
+  "third_man_combination": 4.0,
+  "through_ball_behind_high_line": 4.0,
+  "wide_overlap_cross": 4.0,
+  "winger_checks_short": 3.0
+ },
+ "perfect/exact": {
+  "0.2": {
+   "n": 2932,
+   "acc": 0.6855388813096862,
+   "group": 0.6930422919508867,
+   "conf": 0.7042111158370972
+  },
+  "0.5": {
+   "n": 2854,
+   "acc": 0.7585844428871759,
+   "group": 0.7620882971268396,
+   "conf": 0.7563766837120056
+  },
+  "1.0": {
+   "n": 2721,
+   "acc": 0.7743476662991547,
+   "group": 0.7787578096288129,
+   "conf": 0.7810745239257812
+  },
+  "2.0": {
+   "n": 2312,
+   "acc": 0.78719723183391,
+   "group": 0.7893598615916955,
+   "conf": 0.7784837484359741
+  },
+  "3.0": {
+   "n": 1576,
+   "acc": 0.7709390862944162,
+   "group": 0.7728426395939086,
+   "conf": 0.7651686072349548
+  },
+  "-1.0": {
+   "n": 3600,
+   "acc": 0.7444444444444445,
+   "group": 0.7469444444444444,
+   "conf": 0.7744536399841309
+  }
+ },
+ "perfect/soft": {
+  "0.2": {
+   "n": 2932,
+   "acc": 0.6916780354706685,
+   "group": 0.6981582537517054,
+   "conf": 0.6729166507720947
+  },
+  "0.5": {
+   "n": 2854,
+   "acc": 0.7536790469516468,
+   "group": 0.7571829011913105,
+   "conf": 0.7308432459831238
+  },
+  "1.0": {
+   "n": 2721,
+   "acc": 0.7743476662991547,
+   "group": 0.7794928335170893,
+   "conf": 0.7553346753120422
+  },
+  "2.0": {
+   "n": 2312,
+   "acc": 0.7858996539792388,
+   "group": 0.7889273356401384,
+   "conf": 0.7577728033065796
+  },
+  "3.0": {
+   "n": 1576,
+   "acc": 0.7684010152284264,
+   "group": 0.7696700507614214,
+   "conf": 0.7498022317886353
+  },
+  "-1.0": {
+   "n": 3600,
+   "acc": 0.7513888888888889,
+   "group": 0.7538888888888889,
+   "conf": 0.7620756030082703
+  }
+ }
+}
