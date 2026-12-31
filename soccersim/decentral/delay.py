@@ -31,6 +31,7 @@ from .replay import replay, seeds_for
 
 DELAYS = (0.0, 0.3, 0.6, 0.9, 1.2, 1.5, 2.0, 3.0)  # the study's grid, plus 2 and 3 s to see past 1.5
 X_TOL = 0.10
+Z_SIG = 2.0      # a drop must also exceed this many standard errors (paired over moments)
 EPS_XG = 0.01      # |E xG| below this at no delay: the xG limit is not reliable, ignored
 EPS_KEPT = 0.05    # P(kept) below this at no delay: ignored
 
@@ -118,16 +119,30 @@ def _curves(moments: list[dict], kind: str, key: str, n: int | None = None):
     return np.array(xs), np.array(ks), raw_x
 
 
-def deadline_from(mx: np.ndarray, mk: np.ndarray, x_tol: float = X_TOL) -> tuple[float, str]:
-    """Largest delay with both means within x_tol of no delay (all smaller delays too)."""
+def deadline_from(mx: np.ndarray, mk: np.ndarray, x_tol: float = X_TOL, xs: np.ndarray | None = None,
+                  ks: np.ndarray | None = None, z: float = Z_SIG) -> tuple[float, str]:
+    """Largest delay with both means within x_tol of no delay (all smaller delays too).
+
+    With the per-moment curves ``xs``/``ks`` (moments x delays), a drop counts only if it is also
+    larger than ``z`` standard errors of the paired (same moment, same seeds) difference, so that
+    noise in small values (a P(kept) of 0.10 falling to 0.09) does not set a deadline.
+    """
     lim_x = abs(mx[0]) >= EPS_XG
     lim_k = mk[0] >= EPS_KEPT
+
+    def sig(a, i):
+        if a is None or len(a) < 2:
+            return True
+        d = a[:, 0] - a[:, i]
+        se = d.std(ddof=1) / np.sqrt(len(d))
+        return d.mean() > z * se
+
     dl, why = 0.0, ""
     for i, d in enumerate(DELAYS):
         if i == 0:
             continue
-        bad_x = lim_x and mx[i] < mx[0] - x_tol * abs(mx[0])
-        bad_k = lim_k and mk[i] < mk[0] - x_tol * mk[0]
+        bad_x = lim_x and mx[i] < mx[0] - x_tol * abs(mx[0]) and sig(xs, i)
+        bad_k = lim_k and mk[i] < mk[0] - x_tol * mk[0] and sig(ks, i)
         if bad_x or bad_k:
             why = "xG" if bad_x and not bad_k else "possession" if bad_k and not bad_x else "both"
             return dl, why
@@ -154,7 +169,7 @@ def summarise(moments: list[dict], n_task: int) -> dict[str, Any]:
             if len(xs) == 0:
                 continue
             mx, mk = xs.mean(0), ks.mean(0)
-            dl, why = deadline_from(mx, mk)
+            dl, why = deadline_from(mx, mk, xs=xs, ks=ks)
             per = [deadline_from(x, k)[0] for x, k in zip(xs, ks)]
             travel = [float(np.mean(m["roles"][r]["travel_s"] or [0])) for m in ms if m["role"].get(r)]
             sx = xs.std(0, ddof=1) / np.sqrt(len(xs)) if len(xs) > 1 else np.zeros(len(DELAYS))
@@ -175,7 +190,7 @@ def summarise(moments: list[dict], n_task: int) -> dict[str, Any]:
             if len(xs) == 0:
                 continue
             mx, mk = xs.mean(0), ks.mean(0)
-            dl, why = deadline_from(mx, mk)
+            dl, why = deadline_from(mx, mk, xs=xs, ks=ks)
             tasks[k] = {"deadline_s": dl, "limited_by": why, "n_moments": len(xs),
                         "xg": [round(float(v), 4) for v in mx], "kept": [round(float(v), 4) for v in mk],
                         "ratio": ratio_curve(mx, mk)}

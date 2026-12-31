@@ -163,7 +163,9 @@ def report(a) -> None:
              "across delays. Value: xG difference from the call to the end of the possession, and possession "
              "kept (for a defending play: won back) at the end of the possession or the 20 s cut-off.\n",
              f"**Deadline** = the largest delay at which both the mean xG difference and P(kept) stay within "
-             f"{int(100 * D['x_tol'])}% of no delay (a measure near zero at no delay is ignored); `3.0` means no "
+             f"{int(100 * D['x_tol'])}% of no delay (a measure near zero at no delay is ignored), where a drop counts only if it "
+             "is also more than two standard errors of the paired difference (same moment and seeds, over "
+             "moments), so noise in small values does not set a deadline; `3.0` means no "
              "loss within the grid. The role deadline is that of its first task (measured by the role-delay "
              "replays). Per-moment deadlines vary: their median and interquartile range are shown, and the "
              "correlation of the per-moment deadline with the role's travel time to its start.\n",
