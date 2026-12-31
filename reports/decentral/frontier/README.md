@@ -85,6 +85,16 @@
 | 8,2.0 | 40 | 26.9 | 87% | 9% | 2% | 0.10 | 0.50 | +0.0006 ± 0.0021 | 0.428 | -0.075 ± 0.040 | +0.20 ± 0.21 | 0.0000 | 100% | 5373 |
 | 10,2.0 | 40 | 25.5 | 87% | 8% | 4% | 0.10 | 0.80 | +0.0026 ± 0.0018 | 0.442 | -0.014 ± 0.039 | +0.25 ± 0.19 | 0.0000 | 100% | 6830 |
 
+## caller-a_cmp
+
+| f (s) | Smallest k: 90% of calls agree in time | Smallest k: per-call value within 10% of an instant relay |
+|---|---|---|
+| 0.5 | none in grid | 3 |
+
+| k, f | Games | Calls/game | Agreed in time | Too late | Role never filled | Median time to agreement (s) | Slack, 10th pct (s) | Per-call xG | P(kept) | Game xG diff | Goal diff | Regret | Same play as central | Messages/game |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 3,0.5 | 70 | 26.1 | 74% | 16% | 7% | 0.50 | 0.20 | +0.0021 ± 0.0015 | 0.456 | -0.019 ± 0.040 | +0.10 ± 0.14 | 0.0000 | 100% | 6852 |
+
 ## caller-b
 
 | f (s) | Smallest k: 90% of calls agree in time | Smallest k: per-call value within 10% of an instant relay |
@@ -166,6 +176,54 @@
 | 8,2.0 | 40 | 28.3 | 85% | 8% | 4% | 0.10 | 0.80 | +0.0051 ± 0.0019 | 0.472 | -0.023 ± 0.040 | +0.25 ± 0.19 | 0.0009 | 86% | 5380 |
 | 10,2.0 | 40 | 29.6 | 82% | 8% | 7% | 0.10 | 0.80 | +0.0007 ± 0.0019 | 0.470 | -0.024 ± 0.050 | +0.17 ± 0.19 | 0.0010 | 81% | 6870 |
 
+## caller-b_cmp
+
+| f (s) | Smallest k: 90% of calls agree in time | Smallest k: per-call value within 10% of an instant relay |
+|---|---|---|
+| 0.5 | none in grid | 3 |
+
+| k, f | Games | Calls/game | Agreed in time | Too late | Role never filled | Median time to agreement (s) | Slack, 10th pct (s) | Per-call xG | P(kept) | Game xG diff | Goal diff | Regret | Same play as central | Messages/game |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 3,0.5 | 70 | 27.2 | 72% | 14% | 11% | 0.50 | 0.30 | +0.0058 ± 0.0014 | 0.446 | +0.036 ± 0.032 | +0.19 ± 0.14 | 0.0007 | 86% | 6876 |
+
+## caller-b_dc_ballholder
+
+| f (s) | Smallest k: 90% of calls agree in time | Smallest k: per-call value within 10% of an instant relay |
+|---|---|---|
+| 0.5 | none in grid | 3 |
+
+| k, f | Games | Calls/game | Agreed in time | Too late | Role never filled | Median time to agreement (s) | Slack, 10th pct (s) | Per-call xG | P(kept) | Game xG diff | Goal diff | Regret | Same play as central | Messages/game |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 3,0.5 | 70 | 27.8 | 81% | 10% | 9% | 0.40 | 0.40 | +0.0029 ± 0.0015 | 0.443 | -0.024 ± 0.034 | +0.13 ± 0.15 | 0.0005 | 90% | 47342 |
+
+## caller-b_dc_hold1
+
+| f (s) | Smallest k: 90% of calls agree in time | Smallest k: per-call value within 10% of an instant relay |
+|---|---|---|
+| 0.5 | none in grid | 3 |
+
+| k, f | Games | Calls/game | Agreed in time | Too late | Role never filled | Median time to agreement (s) | Slack, 10th pct (s) | Per-call xG | P(kept) | Game xG diff | Goal diff | Regret | Same play as central | Messages/game |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 3,0.5 | 70 | 27.5 | 72% | 14% | 10% | 0.50 | 0.30 | +0.0068 ± 0.0015 | 0.469 | +0.033 ± 0.032 | +0.23 ± 0.14 | 0.0006 | 86% | 6865 |
+
+## central_cmp
+
+| f (s) | Smallest k: 90% of calls agree in time | Smallest k: per-call value within 10% of an instant relay |
+|---|---|---|
+
+| k, f | Games | Calls/game | Agreed in time | Too late | Role never filled | Median time to agreement (s) | Slack, 10th pct (s) | Per-call xG | P(kept) | Game xG diff | Goal diff | Regret | Same play as central | Messages/game |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0,0.0 | 70 | 26.8 | 100% | 0% | 0% | 0.00 | — | +0.0033 ± 0.0015 | 0.457 | -0.026 ± 0.039 | +0.17 ± 0.13 | 0.0000 | 100% | 0 |
+
+## none_cmp
+
+| f (s) | Smallest k: 90% of calls agree in time | Smallest k: per-call value within 10% of an instant relay |
+|---|---|---|
+
+| k, f | Games | Calls/game | Agreed in time | Too late | Role never filled | Median time to agreement (s) | Slack, 10th pct (s) | Per-call xG | P(kept) | Game xG diff | Goal diff | Regret | Same play as central | Messages/game |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0,0.0 | 70 | 0.0 | 0% | 0% | 0% | — | — | +0.0000 ± 0.0000 | 0.000 | +0.161 ± 0.049 | +0.21 ± 0.15 | — | — | 0 |
+
 ## sensing
 
 | f (s) | Smallest k: 90% of calls agree in time | Smallest k: per-call value within 10% of an instant relay |
@@ -207,4 +265,195 @@ Team-level classes (share of rescores):
 | 5,0.25 | 28% | 8% | 24% | 20% | 20% |
 | 5,0.5 | 25% | 9% | 25% | 20% | 21% |
 | 5,1.0 | 26% | 7% | 22% | 22% | 23% |
+
+## sensing_cmp
+
+| f (s) | Smallest k: 90% of calls agree in time | Smallest k: per-call value within 10% of an instant relay |
+|---|---|---|
+| 0.5 | none in grid | 3 |
+
+| k, f | Games | Calls/game | Agreed in time | Too late | Role never filled | Median time to agreement (s) | Slack, 10th pct (s) | Per-call xG | P(kept) | Game xG diff | Goal diff | Regret | Same play as central | Messages/game |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 3,0.5 | 70 | 60.3 | 50% | 3% | 47% | 0.00 | 0.90 | -0.0009 ± 0.0009 | 0.479 | -0.027 ± 0.032 | +0.19 ± 0.13 | 0.0019 | 46% | 72836 |
+
+Team-level classes (share of rescores):
+
+| k, f | agrees on the central play | agrees on another play | splits | keeps switching | no play |
+|---|---|---|---|---|---|
+| 3,0.5 | 22% | 8% | 29% | 20% | 21% |
+
+## sensing_cmp_k0
+
+| f (s) | Smallest k: 90% of calls agree in time | Smallest k: per-call value within 10% of an instant relay |
+|---|---|---|
+
+| k, f | Games | Calls/game | Agreed in time | Too late | Role never filled | Median time to agreement (s) | Slack, 10th pct (s) | Per-call xG | P(kept) | Game xG diff | Goal diff | Regret | Same play as central | Messages/game |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0,0.5 | 70 | 61.5 | 59% | 2% | 38% | 0.00 | 0.90 | -0.0068 ± 0.0010 | 0.500 | -0.100 ± 0.033 | -0.03 ± 0.13 | 0.0039 | 38% | 0 |
+
+Team-level classes (share of rescores):
+
+| k, f | agrees on the central play | agrees on another play | splits | keeps switching | no play |
+|---|---|---|---|---|---|
+| 0,0.5 | 20% | 6% | 31% | 23% | 20% |
+
+## sensing_cmp_norec
+
+| f (s) | Smallest k: 90% of calls agree in time | Smallest k: per-call value within 10% of an instant relay |
+|---|---|---|
+| 0.5 | none in grid | 3 |
+
+| k, f | Games | Calls/game | Agreed in time | Too late | Role never filled | Median time to agreement (s) | Slack, 10th pct (s) | Per-call xG | P(kept) | Game xG diff | Goal diff | Regret | Same play as central | Messages/game |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 3,0.5 | 70 | 58.6 | 52% | 3% | 45% | 0.00 | 0.90 | +0.0035 ± 0.0010 | 0.439 | +0.002 ± 0.032 | +0.14 ± 0.14 | 0.0022 | 47% | 72949 |
+
+Team-level classes (share of rescores):
+
+| k, f | agrees on the central play | agrees on another play | splits | keeps switching | no play |
+|---|---|---|---|---|---|
+| 3,0.5 | 20% | 5% | 31% | 26% | 18% |
+
+## sensing_dc_conf04
+
+| f (s) | Smallest k: 90% of calls agree in time | Smallest k: per-call value within 10% of an instant relay |
+|---|---|---|
+| 0.5 | none in grid | 3 |
+
+| k, f | Games | Calls/game | Agreed in time | Too late | Role never filled | Median time to agreement (s) | Slack, 10th pct (s) | Per-call xG | P(kept) | Game xG diff | Goal diff | Regret | Same play as central | Messages/game |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 3,0.5 | 70 | 57.8 | 52% | 4% | 44% | 0.00 | 0.60 | +0.0005 ± 0.0009 | 0.498 | -0.014 ± 0.038 | +0.13 ± 0.13 | 0.0019 | 44% | 72656 |
+
+Team-level classes (share of rescores):
+
+| k, f | agrees on the central play | agrees on another play | splits | keeps switching | no play |
+|---|---|---|---|---|---|
+| 3,0.5 | 22% | 8% | 29% | 21% | 21% |
+
+## sensing_dc_conf08
+
+| f (s) | Smallest k: 90% of calls agree in time | Smallest k: per-call value within 10% of an instant relay |
+|---|---|---|
+| 0.5 | none in grid | 3 |
+
+| k, f | Games | Calls/game | Agreed in time | Too late | Role never filled | Median time to agreement (s) | Slack, 10th pct (s) | Per-call xG | P(kept) | Game xG diff | Goal diff | Regret | Same play as central | Messages/game |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 3,0.5 | 70 | 59.2 | 51% | 3% | 46% | 0.00 | 0.90 | +0.0020 ± 0.0009 | 0.466 | -0.018 ± 0.035 | +0.14 ± 0.15 | 0.0021 | 47% | 73386 |
+
+Team-level classes (share of rescores):
+
+| k, f | agrees on the central play | agrees on another play | splits | keeps switching | no play |
+|---|---|---|---|---|---|
+| 3,0.5 | 21% | 7% | 29% | 23% | 20% |
+
+## sensing_dc_delta05
+
+| f (s) | Smallest k: 90% of calls agree in time | Smallest k: per-call value within 10% of an instant relay |
+|---|---|---|
+| 0.5 | none in grid | 3 |
+
+| k, f | Games | Calls/game | Agreed in time | Too late | Role never filled | Median time to agreement (s) | Slack, 10th pct (s) | Per-call xG | P(kept) | Game xG diff | Goal diff | Regret | Same play as central | Messages/game |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 3,0.5 | 70 | 59.8 | 51% | 3% | 46% | 0.00 | 0.90 | +0.0009 ± 0.0011 | 0.493 | -0.031 ± 0.038 | +0.10 ± 0.14 | 0.0021 | 45% | 72866 |
+
+Team-level classes (share of rescores):
+
+| k, f | agrees on the central play | agrees on another play | splits | keeps switching | no play |
+|---|---|---|---|---|---|
+| 3,0.5 | 22% | 7% | 29% | 22% | 20% |
+
+## sensing_dc_exact
+
+| f (s) | Smallest k: 90% of calls agree in time | Smallest k: per-call value within 10% of an instant relay |
+|---|---|---|
+| 0.5 | none in grid | 3 |
+
+| k, f | Games | Calls/game | Agreed in time | Too late | Role never filled | Median time to agreement (s) | Slack, 10th pct (s) | Per-call xG | P(kept) | Game xG diff | Goal diff | Regret | Same play as central | Messages/game |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 3,0.5 | 70 | 60.3 | 52% | 3% | 46% | 0.00 | 0.60 | +0.0011 ± 0.0008 | 0.471 | -0.028 ± 0.030 | +0.13 ± 0.15 | 0.0020 | 44% | 73168 |
+
+Team-level classes (share of rescores):
+
+| k, f | agrees on the central play | agrees on another play | splits | keeps switching | no play |
+|---|---|---|---|---|---|
+| 3,0.5 | 21% | 7% | 29% | 22% | 21% |
+
+## sensing_dc_nodelay
+
+| f (s) | Smallest k: 90% of calls agree in time | Smallest k: per-call value within 10% of an instant relay |
+|---|---|---|
+| 0.5 | none in grid | 3 |
+
+| k, f | Games | Calls/game | Agreed in time | Too late | Role never filled | Median time to agreement (s) | Slack, 10th pct (s) | Per-call xG | P(kept) | Game xG diff | Goal diff | Regret | Same play as central | Messages/game |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 3,0.5 | 70 | 60.3 | 47% | 4% | 49% | 0.00 | 0.50 | +0.0029 ± 0.0010 | 0.489 | +0.016 ± 0.039 | +0.13 ± 0.15 | 0.0014 | 48% | 73073 |
+
+Team-level classes (share of rescores):
+
+| k, f | agrees on the central play | agrees on another play | splits | keeps switching | no play |
+|---|---|---|---|---|---|
+| 3,0.5 | 19% | 6% | 33% | 23% | 20% |
+
+## sensing_dc_switch0
+
+| f (s) | Smallest k: 90% of calls agree in time | Smallest k: per-call value within 10% of an instant relay |
+|---|---|---|
+| 0.5 | none in grid | 3 |
+
+| k, f | Games | Calls/game | Agreed in time | Too late | Role never filled | Median time to agreement (s) | Slack, 10th pct (s) | Per-call xG | P(kept) | Game xG diff | Goal diff | Regret | Same play as central | Messages/game |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 3,0.5 | 70 | 61.2 | 50% | 3% | 47% | 0.00 | 0.90 | -0.0006 ± 0.0008 | 0.494 | -0.017 ± 0.032 | +0.13 ± 0.14 | 0.0021 | 45% | 72959 |
+
+Team-level classes (share of rescores):
+
+| k, f | agrees on the central play | agrees on another play | splits | keeps switching | no play |
+|---|---|---|---|---|---|
+| 3,0.5 | 22% | 7% | 28% | 21% | 21% |
+
+## sensing_dc_switch05
+
+| f (s) | Smallest k: 90% of calls agree in time | Smallest k: per-call value within 10% of an instant relay |
+|---|---|---|
+| 0.5 | none in grid | 3 |
+
+| k, f | Games | Calls/game | Agreed in time | Too late | Role never filled | Median time to agreement (s) | Slack, 10th pct (s) | Per-call xG | P(kept) | Game xG diff | Goal diff | Regret | Same play as central | Messages/game |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 3,0.5 | 70 | 60.3 | 50% | 3% | 47% | 0.00 | 0.90 | -0.0009 ± 0.0009 | 0.479 | -0.027 ± 0.032 | +0.19 ± 0.13 | 0.0019 | 46% | 72836 |
+
+Team-level classes (share of rescores):
+
+| k, f | agrees on the central play | agrees on another play | splits | keeps switching | no play |
+|---|---|---|---|---|---|
+| 3,0.5 | 22% | 8% | 29% | 20% | 21% |
+
+## sensing_dc_tau20
+
+| f (s) | Smallest k: 90% of calls agree in time | Smallest k: per-call value within 10% of an instant relay |
+|---|---|---|
+| 0.5 | none in grid | 3 |
+
+| k, f | Games | Calls/game | Agreed in time | Too late | Role never filled | Median time to agreement (s) | Slack, 10th pct (s) | Per-call xG | P(kept) | Game xG diff | Goal diff | Regret | Same play as central | Messages/game |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 3,0.5 | 70 | 60.3 | 50% | 3% | 47% | 0.00 | 0.90 | -0.0025 ± 0.0009 | 0.465 | -0.056 ± 0.034 | +0.14 ± 0.13 | 0.0020 | 45% | 72777 |
+
+Team-level classes (share of rescores):
+
+| k, f | agrees on the central play | agrees on another play | splits | keeps switching | no play |
+|---|---|---|---|---|---|
+| 3,0.5 | 22% | 7% | 29% | 20% | 21% |
+
+## sensing_dc_top1
+
+| f (s) | Smallest k: 90% of calls agree in time | Smallest k: per-call value within 10% of an instant relay |
+|---|---|---|
+| 0.5 | none in grid | 3 |
+
+| k, f | Games | Calls/game | Agreed in time | Too late | Role never filled | Median time to agreement (s) | Slack, 10th pct (s) | Per-call xG | P(kept) | Game xG diff | Goal diff | Regret | Same play as central | Messages/game |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 3,0.5 | 70 | 61.2 | 52% | 3% | 45% | 0.00 | 0.90 | -0.0006 ± 0.0012 | 0.484 | -0.004 ± 0.041 | +0.13 ± 0.15 | 0.0020 | 44% | 73076 |
+
+Team-level classes (share of rescores):
+
+| k, f | agrees on the central play | agrees on another play | splits | keeps switching | no play |
+|---|---|---|---|---|---|
+| 3,0.5 | 21% | 7% | 29% | 21% | 21% |
 

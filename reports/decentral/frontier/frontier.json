@@ -1489,6 +1489,38 @@
    }
   }
  },
+ "caller-a_cmp": {
+  "cells": {
+   "3,0.5": {
+    "games": 70,
+    "calls": 1827,
+    "calls_per_game": 26.1,
+    "agreed in time": 0.7427476737821566,
+    "agreed too late": 0.16091954022988506,
+    "role never filled": 0.07334428024083196,
+    "t_agree_median": 0.5,
+    "slack_p10": 0.2,
+    "slack_median": 2.8,
+    "call_xg": 0.002134209085933224,
+    "call_xg_se": 0.0015124148723749914,
+    "call_kept": 0.45648604269293924,
+    "call_kept_se": 0.011656514697612759,
+    "game_xg": -0.019460000000000015,
+    "game_xg_se": 0.0398423153538248,
+    "gd": 0.1,
+    "gd_se": 0.13972762620115442,
+    "regret": 0.0,
+    "same_as_central": 1.0,
+    "messages_per_game": 6851.742857142857
+   }
+  },
+  "frontier": {
+   "0.5": {
+    "converge_k": null,
+    "value_k": 3
+   }
+  }
+ },
  "caller-b": {
   "cells": {
    "0,0.1": {
@@ -2957,6 +2989,156 @@
    }
   }
  },
+ "caller-b_cmp": {
+  "cells": {
+   "3,0.5": {
+    "games": 70,
+    "calls": 1903,
+    "calls_per_game": 27.185714285714287,
+    "agreed in time": 0.7178139779295849,
+    "agreed too late": 0.14240672622175513,
+    "role never filled": 0.11455596426694692,
+    "t_agree_median": 0.5,
+    "slack_p10": 0.3,
+    "slack_median": 2.8,
+    "call_xg": 0.005834892275354703,
+    "call_xg_se": 0.0014451433881162708,
+    "call_kept": 0.4461376773515502,
+    "call_kept_se": 0.011398038142636938,
+    "game_xg": 0.03586285714285715,
+    "game_xg_se": 0.03244254830725295,
+    "gd": 0.18571428571428572,
+    "gd_se": 0.1369481882696307,
+    "regret": 0.0006908623744831659,
+    "same_as_central": 0.8561534363345764,
+    "messages_per_game": 6876.042857142857
+   }
+  },
+  "frontier": {
+   "0.5": {
+    "converge_k": null,
+    "value_k": 3
+   }
+  }
+ },
+ "caller-b_dc_ballholder": {
+  "cells": {
+   "3,0.5": {
+    "games": 70,
+    "calls": 1945,
+    "calls_per_game": 27.785714285714285,
+    "agreed in time": 0.8087403598971722,
+    "agreed too late": 0.09717223650385604,
+    "role never filled": 0.09408740359897172,
+    "t_agree_median": 0.4,
+    "slack_p10": 0.4,
+    "slack_median": 2.9,
+    "call_xg": 0.0029357840616966585,
+    "call_xg_se": 0.0015120437980822847,
+    "call_kept": 0.44318766066838045,
+    "call_kept_se": 0.011266788070508632,
+    "game_xg": -0.024300000000000002,
+    "game_xg_se": 0.03416345570934153,
+    "gd": 0.12857142857142856,
+    "gd_se": 0.1480325471618491,
+    "regret": 0.0005223859263331502,
+    "same_as_central": 0.9018691588785047,
+    "messages_per_game": 47341.75714285715
+   }
+  },
+  "frontier": {
+   "0.5": {
+    "converge_k": null,
+    "value_k": 3
+   }
+  }
+ },
+ "caller-b_dc_hold1": {
+  "cells": {
+   "3,0.5": {
+    "games": 70,
+    "calls": 1924,
+    "calls_per_game": 27.485714285714284,
+    "agreed in time": 0.7193347193347194,
+    "agreed too late": 0.14345114345114346,
+    "role never filled": 0.10135135135135136,
+    "t_agree_median": 0.5,
+    "slack_p10": 0.3,
+    "slack_median": 2.8,
+    "call_xg": 0.0067634615384615385,
+    "call_xg_se": 0.0015143147007180588,
+    "call_kept": 0.4693347193347193,
+    "call_kept_se": 0.0113805181665794,
+    "game_xg": 0.033467142857142855,
+    "game_xg_se": 0.03234043163773842,
+    "gd": 0.22857142857142856,
+    "gd_se": 0.13524217764228724,
+    "regret": 0.0006450376811594204,
+    "same_as_central": 0.861271676300578,
+    "messages_per_game": 6865.414285714286
+   }
+  },
+  "frontier": {
+   "0.5": {
+    "converge_k": null,
+    "value_k": 3
+   }
+  }
+ },
+ "central_cmp": {
+  "cells": {
+   "0,0.0": {
+    "games": 70,
+    "calls": 1875,
+    "calls_per_game": 26.785714285714285,
+    "agreed in time": 1.0,
+    "agreed too late": 0.0,
+    "role never filled": 0.0,
+    "t_agree_median": 0.0,
+    "slack_p10": null,
+    "slack_median": null,
+    "call_xg": 0.003256213333333333,
+    "call_xg_se": 0.0015234023441867974,
+    "call_kept": 0.45653333333333335,
+    "call_kept_se": 0.011506358709969055,
+    "game_xg": -0.026374285714285715,
+    "game_xg_se": 0.03908833658100104,
+    "gd": 0.17142857142857143,
+    "gd_se": 0.13493565458557766,
+    "regret": 0.0,
+    "same_as_central": 1.0,
+    "messages_per_game": 0.0
+   }
+  },
+  "frontier": {}
+ },
+ "none_cmp": {
+  "cells": {
+   "0,0.0": {
+    "games": 70,
+    "calls": 0,
+    "calls_per_game": 0.0,
+    "agreed in time": 0.0,
+    "agreed too late": 0.0,
+    "role never filled": 0.0,
+    "t_agree_median": null,
+    "slack_p10": null,
+    "slack_median": null,
+    "call_xg": 0.0,
+    "call_xg_se": 0,
+    "call_kept": 0.0,
+    "call_kept_se": 0,
+    "game_xg": 0.16082857142857143,
+    "game_xg_se": 0.048576376486502315,
+    "gd": 0.21428571428571427,
+    "gd_se": 0.14516765083876082,
+    "regret": null,
+    "same_as_central": null,
+    "messages_per_game": 0.0
+   }
+  },
+  "frontier": {}
+ },
  "sensing": {
   "cells": {
    "0,0.25": {
@@ -3349,6 +3531,469 @@
    "1.0": {
     "converge_k": null,
     "value_k": 1
+   }
+  }
+ },
+ "sensing_cmp": {
+  "cells": {
+   "3,0.5": {
+    "games": 70,
+    "calls": 4221,
+    "calls_per_game": 60.3,
+    "agreed in time": 0.501776830135039,
+    "agreed too late": 0.03127221037668799,
+    "role never filled": 0.4669509594882729,
+    "t_agree_median": 0.0,
+    "slack_p10": 0.9,
+    "slack_median": 3.0,
+    "call_xg": -0.0009414593698175791,
+    "call_xg_se": 0.0008674588772148049,
+    "call_kept": 0.478559583037195,
+    "call_kept_se": 0.007689783776603536,
+    "game_xg": -0.027368571428571426,
+    "game_xg_se": 0.0316174714223365,
+    "gd": 0.18571428571428572,
+    "gd_se": 0.13389043625456498,
+    "regret": 0.0019270606884057972,
+    "same_as_central": 0.4561120086160474,
+    "messages_per_game": 72836.31428571428,
+    "trace": {
+     "agrees on the central play": 0.2222870343393374,
+     "agrees on another play": 0.0760018485914732,
+     "splits": 0.2901594277693089,
+     "keeps switching": 0.2037849438761774,
+     "no play": 0.20776674542370308
+    }
+   }
+  },
+  "frontier": {
+   "0.5": {
+    "converge_k": null,
+    "value_k": 3
+   }
+  }
+ },
+ "sensing_cmp_k0": {
+  "cells": {
+   "0,0.5": {
+    "games": 70,
+    "calls": 4304,
+    "calls_per_game": 61.48571428571429,
+    "agreed in time": 0.5940985130111525,
+    "agreed too late": 0.024395910780669144,
+    "role never filled": 0.38150557620817843,
+    "t_agree_median": 0.0,
+    "slack_p10": 0.9,
+    "slack_median": 3.0,
+    "call_xg": -0.006839986059479554,
+    "call_xg_se": 0.0010283510240730086,
+    "call_kept": 0.4995353159851301,
+    "call_kept_se": 0.007622266757050188,
+    "game_xg": -0.09996999999999999,
+    "game_xg_se": 0.032989523234979036,
+    "gd": -0.02857142857142857,
+    "gd_se": 0.1286519186745591,
+    "regret": 0.0038866025067144138,
+    "same_as_central": 0.376696542893726,
+    "messages_per_game": 0.0,
+    "trace": {
+     "agrees on the central play": 0.2004902613945595,
+     "agrees on another play": 0.0577576192618375,
+     "splits": 0.3123979477978111,
+     "keeps switching": 0.22928563062115254,
+     "no play": 0.20006854092463927
+    }
+   }
+  },
+  "frontier": {}
+ },
+ "sensing_cmp_norec": {
+  "cells": {
+   "3,0.5": {
+    "games": 70,
+    "calls": 4102,
+    "calls_per_game": 58.6,
+    "agreed in time": 0.5177961969770843,
+    "agreed too late": 0.032910775231594344,
+    "role never filled": 0.4492930277913213,
+    "t_agree_median": 0.0,
+    "slack_p10": 0.9,
+    "slack_median": 3.0,
+    "call_xg": 0.0035310336421257925,
+    "call_xg_se": 0.0009935982076631855,
+    "call_kept": 0.43881033642125794,
+    "call_kept_se": 0.007749048365185811,
+    "game_xg": 0.0017957142857142842,
+    "game_xg_se": 0.032380322184069735,
+    "gd": 0.14285714285714285,
+    "gd_se": 0.13844106052924257,
+    "regret": 0.0022006556665219276,
+    "same_as_central": 0.4688785302988758,
+    "messages_per_game": 72949.2,
+    "trace": {
+     "agrees on the central play": 0.20417041261640187,
+     "agrees on another play": 0.04673230657567101,
+     "splits": 0.3146874141181245,
+     "keeps switching": 0.2561319706060374,
+     "no play": 0.17827789608376518
+    }
+   }
+  },
+  "frontier": {
+   "0.5": {
+    "converge_k": null,
+    "value_k": 3
+   }
+  }
+ },
+ "sensing_dc_conf04": {
+  "cells": {
+   "3,0.5": {
+    "games": 70,
+    "calls": 4046,
+    "calls_per_game": 57.8,
+    "agreed in time": 0.5150766188828473,
+    "agreed too late": 0.04152249134948097,
+    "role never filled": 0.4434008897676718,
+    "t_agree_median": 0.0,
+    "slack_p10": 0.6,
+    "slack_median": 3.0,
+    "call_xg": 0.0004804251112209594,
+    "call_xg_se": 0.0008954478616280654,
+    "call_kept": 0.49752842313395945,
+    "call_kept_se": 0.00786150030041957,
+    "game_xg": -0.014077142857142847,
+    "game_xg_se": 0.037666784450140794,
+    "gd": 0.12857142857142856,
+    "gd_se": 0.13017177466657737,
+    "regret": 0.0018819857795835452,
+    "same_as_central": 0.44355300859598856,
+    "messages_per_game": 72656.44285714286,
+    "trace": {
+     "agrees on the central play": 0.21963395392158108,
+     "agrees on another play": 0.07988982928452734,
+     "splits": 0.28796820618274077,
+     "keeps switching": 0.20589163199370977,
+     "no play": 0.20661637861744103
+    }
+   }
+  },
+  "frontier": {
+   "0.5": {
+    "converge_k": null,
+    "value_k": 3
+   }
+  }
+ },
+ "sensing_dc_conf08": {
+  "cells": {
+   "3,0.5": {
+    "games": 70,
+    "calls": 4142,
+    "calls_per_game": 59.17142857142857,
+    "agreed in time": 0.5123128923225495,
+    "agreed too late": 0.02921294060840174,
+    "role never filled": 0.45847416706904875,
+    "t_agree_median": 0.0,
+    "slack_p10": 0.9,
+    "slack_median": 3.0,
+    "call_xg": 0.001968203766296475,
+    "call_xg_se": 0.0009446077589885755,
+    "call_kept": 0.46619990342829554,
+    "call_kept_se": 0.0077521612611715415,
+    "game_xg": -0.017549999999999996,
+    "game_xg_se": 0.035148100546824566,
+    "gd": 0.14285714285714285,
+    "gd_se": 0.14572686991492886,
+    "regret": 0.002107603448275862,
+    "same_as_central": 0.46835099157837545,
+    "messages_per_game": 73386.04285714286,
+    "trace": {
+     "agrees on the central play": 0.206877766272869,
+     "agrees on another play": 0.06759618684366481,
+     "splits": 0.2934858169354857,
+     "keeps switching": 0.2287431294728756,
+     "no play": 0.20329710047510502
+    }
+   }
+  },
+  "frontier": {
+   "0.5": {
+    "converge_k": null,
+    "value_k": 3
+   }
+  }
+ },
+ "sensing_dc_delta05": {
+  "cells": {
+   "3,0.5": {
+    "games": 70,
+    "calls": 4184,
+    "calls_per_game": 59.77142857142857,
+    "agreed in time": 0.5071701720841301,
+    "agreed too late": 0.029397705544933077,
+    "role never filled": 0.4634321223709369,
+    "t_agree_median": 0.0,
+    "slack_p10": 0.9,
+    "slack_median": 3.0,
+    "call_xg": 0.0009478728489483745,
+    "call_xg_se": 0.001079769740844653,
+    "call_kept": 0.4925908221797323,
+    "call_kept_se": 0.007729980259257928,
+    "game_xg": -0.03122714285714286,
+    "game_xg_se": 0.03814256600295213,
+    "gd": 0.1,
+    "gd_se": 0.13520936912420237,
+    "regret": 0.0020983772727272724,
+    "same_as_central": 0.4510707508809976,
+    "messages_per_game": 72865.75714285714,
+    "trace": {
+     "agrees on the central play": 0.22237429942296652,
+     "agrees on another play": 0.07170532332016691,
+     "splits": 0.2895891348468765,
+     "keeps switching": 0.21861096251186224,
+     "no play": 0.197720279898128
+    }
+   }
+  },
+  "frontier": {
+   "0.5": {
+    "converge_k": null,
+    "value_k": 3
+   }
+  }
+ },
+ "sensing_dc_exact": {
+  "cells": {
+   "3,0.5": {
+    "games": 70,
+    "calls": 4220,
+    "calls_per_game": 60.285714285714285,
+    "agreed in time": 0.5165876777251185,
+    "agreed too late": 0.027014218009478674,
+    "role never filled": 0.45639810426540284,
+    "t_agree_median": 0.0,
+    "slack_p10": 0.6,
+    "slack_median": 3.0,
+    "call_xg": 0.0010635071090047393,
+    "call_xg_se": 0.0008425038646512177,
+    "call_kept": 0.4710900473933649,
+    "call_kept_se": 0.007684897361809761,
+    "game_xg": -0.028411428571428577,
+    "game_xg_se": 0.029943983212195487,
+    "gd": 0.12857142857142856,
+    "gd_se": 0.1521705327718537,
+    "regret": 0.0019822483537158984,
+    "same_as_central": 0.4367535287730728,
+    "messages_per_game": 73168.32857142857,
+    "trace": {
+     "agrees on the central play": 0.21250557823687696,
+     "agrees on another play": 0.07145992626288239,
+     "splits": 0.2889525922420603,
+     "keeps switching": 0.21586498683607844,
+     "no play": 0.2112169164221018
+    }
+   }
+  },
+  "frontier": {
+   "0.5": {
+    "converge_k": null,
+    "value_k": 3
+   }
+  }
+ },
+ "sensing_dc_nodelay": {
+  "cells": {
+   "3,0.5": {
+    "games": 70,
+    "calls": 4220,
+    "calls_per_game": 60.285714285714285,
+    "agreed in time": 0.4706161137440758,
+    "agreed too late": 0.037914691943127965,
+    "role never filled": 0.49146919431279623,
+    "t_agree_median": 0.0,
+    "slack_p10": 0.5,
+    "slack_median": 3.0,
+    "call_xg": 0.002851872037914692,
+    "call_xg_se": 0.001009858967457586,
+    "call_kept": 0.48933649289099523,
+    "call_kept_se": 0.007696024677209658,
+    "game_xg": 0.015765714285714282,
+    "game_xg_se": 0.03937856932512981,
+    "gd": 0.12857142857142856,
+    "gd_se": 0.14520839393550428,
+    "regret": 0.0014111969111969113,
+    "same_as_central": 0.47836801752464403,
+    "messages_per_game": 73072.67142857143,
+    "trace": {
+     "agrees on the central play": 0.18832789250015042,
+     "agrees on another play": 0.056303831922244474,
+     "splits": 0.33291131971191174,
+     "keeps switching": 0.2259295661410524,
+     "no play": 0.19652738972464098
+    }
+   }
+  },
+  "frontier": {
+   "0.5": {
+    "converge_k": null,
+    "value_k": 3
+   }
+  }
+ },
+ "sensing_dc_switch0": {
+  "cells": {
+   "3,0.5": {
+    "games": 70,
+    "calls": 4285,
+    "calls_per_game": 61.214285714285715,
+    "agreed in time": 0.4977829638273045,
+    "agreed too late": 0.03127187864644107,
+    "role never filled": 0.4709451575262544,
+    "t_agree_median": 0.0,
+    "slack_p10": 0.9,
+    "slack_median": 3.0,
+    "call_xg": -0.0005784597432905484,
+    "call_xg_se": 0.0008403748452097125,
+    "call_kept": 0.494049008168028,
+    "call_kept_se": 0.007638613052087892,
+    "game_xg": -0.016851428571428573,
+    "game_xg_se": 0.031659070424383186,
+    "gd": 0.12857142857142856,
+    "gd_se": 0.13789519315258017,
+    "regret": 0.0021372827041264268,
+    "same_as_central": 0.45223097112860894,
+    "messages_per_game": 72958.92857142857,
+    "trace": {
+     "agrees on the central play": 0.2206246982485921,
+     "agrees on another play": 0.07282310629480708,
+     "splits": 0.2847562551979439,
+     "keeps switching": 0.21297933199581937,
+     "no play": 0.20881660826283763
+    }
+   }
+  },
+  "frontier": {
+   "0.5": {
+    "converge_k": null,
+    "value_k": 3
+   }
+  }
+ },
+ "sensing_dc_switch05": {
+  "cells": {
+   "3,0.5": {
+    "games": 70,
+    "calls": 4221,
+    "calls_per_game": 60.3,
+    "agreed in time": 0.501776830135039,
+    "agreed too late": 0.03127221037668799,
+    "role never filled": 0.4669509594882729,
+    "t_agree_median": 0.0,
+    "slack_p10": 0.9,
+    "slack_median": 3.0,
+    "call_xg": -0.0009414593698175789,
+    "call_xg_se": 0.0008674588772148049,
+    "call_kept": 0.478559583037195,
+    "call_kept_se": 0.007689783776603537,
+    "game_xg": -0.02736857142857143,
+    "game_xg_se": 0.0316174714223365,
+    "gd": 0.18571428571428572,
+    "gd_se": 0.13389043625456498,
+    "regret": 0.0019270606884057972,
+    "same_as_central": 0.4561120086160474,
+    "messages_per_game": 72836.31428571428,
+    "trace": {
+     "agrees on the central play": 0.2222870343393374,
+     "agrees on another play": 0.0760018485914732,
+     "splits": 0.2901594277693089,
+     "keeps switching": 0.2037849438761774,
+     "no play": 0.2077667454237031
+    }
+   }
+  },
+  "frontier": {
+   "0.5": {
+    "converge_k": null,
+    "value_k": 3
+   }
+  }
+ },
+ "sensing_dc_tau20": {
+  "cells": {
+   "3,0.5": {
+    "games": 70,
+    "calls": 4224,
+    "calls_per_game": 60.34285714285714,
+    "agreed in time": 0.5028409090909091,
+    "agreed too late": 0.031486742424242424,
+    "role never filled": 0.4656723484848485,
+    "t_agree_median": 0.0,
+    "slack_p10": 0.9,
+    "slack_median": 3.0,
+    "call_xg": -0.0024843039772727274,
+    "call_xg_se": 0.0009170189181522273,
+    "call_kept": 0.46519886363636365,
+    "call_kept_se": 0.007675469363944801,
+    "game_xg": -0.05635428571428569,
+    "game_xg_se": 0.03431510792987518,
+    "gd": 0.14285714285714285,
+    "gd_se": 0.13387939055589054,
+    "regret": 0.001975029666818804,
+    "same_as_central": 0.45361380798274004,
+    "messages_per_game": 72776.61428571428,
+    "trace": {
+     "agrees on the central play": 0.2243946574132421,
+     "agrees on another play": 0.07462456578884281,
+     "splits": 0.2897556982528247,
+     "keeps switching": 0.2037001804587991,
+     "no play": 0.20752489808629132
+    }
+   }
+  },
+  "frontier": {
+   "0.5": {
+    "converge_k": null,
+    "value_k": 3
+   }
+  }
+ },
+ "sensing_dc_top1": {
+  "cells": {
+   "3,0.5": {
+    "games": 70,
+    "calls": 4283,
+    "calls_per_game": 61.18571428571428,
+    "agreed in time": 0.5232313798739201,
+    "agreed too late": 0.031286481438244224,
+    "role never filled": 0.44548213868783565,
+    "t_agree_median": 0.0,
+    "slack_p10": 0.9,
+    "slack_median": 3.0,
+    "call_xg": -0.0005683632967546115,
+    "call_xg_se": 0.0012156666880644674,
+    "call_kept": 0.4835395750642073,
+    "call_kept_se": 0.007636796269739983,
+    "game_xg": -0.003908571428571438,
+    "game_xg_se": 0.040839295144758966,
+    "gd": 0.12857142857142856,
+    "gd_se": 0.1452083939355043,
+    "regret": 0.0020081130355515038,
+    "same_as_central": 0.4444444444444444,
+    "messages_per_game": 73076.44285714286,
+    "trace": {
+     "agrees on the central play": 0.21407473472433936,
+     "agrees on another play": 0.07421576066926622,
+     "splits": 0.2940749328751599,
+     "keeps switching": 0.20958870351609787,
+     "no play": 0.2080458682151366
+    }
+   }
+  },
+  "frontier": {
+   "0.5": {
+    "converge_k": null,
+    "value_k": 3
    }
   }
  }
