@@ -55,3 +55,4 @@ data/decentral/
 data/dpr_queue.log
 data/dpr_preconditions.log
 data/dpr_queue2.log
+models_decentral/*.ckpt

@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.."
 until grep -q DPR_DELAY_DONE data/dpr_queue.log && [ -f reports/decentral/preconditions/preconditions.json ]; do sleep 120; done
 echo "== step 4 recognizer: $(date +%T)"
 python scripts/dpr_recognizer.py record --train-games 600 --test-games 120 --workers 4 || exit 1
-[ -f models_decentral/recognizer_soft.pt ] || python scripts/dpr_recognizer.py train --epochs 6 --workers 4 --threads 4 || exit 1
+python scripts/dpr_recognizer.py train --epochs 6 --workers 4 --threads 4 || exit 1
 python scripts/dpr_recognizer.py report --workers 4 --threads 4 || exit 1
 echo "DPR_RECOGNIZER_DONE $(date +%T)"
 echo "== step 2 consensus tables: $(date +%T)"

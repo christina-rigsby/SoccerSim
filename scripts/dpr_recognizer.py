@@ -106,10 +106,20 @@ def train(a) -> None:
     va, tr = perm[:n_val], perm[n_val:]
     MODELS.mkdir(exist_ok=True)
     for target in ("exact", "soft"):
+        final = MODELS / f"recognizer_{target}.pt"
+        if final.exists():
+            continue
         net = build_model(N_FEAT, len(pi) + 1)
         opt = torch.optim.Adam(net.parameters(), lr=1e-3)
         best = (1e9, None)
-        for ep in range(a.epochs):
+        ckpt = MODELS / f"recognizer_{target}.ckpt"
+        start = 0
+        if ckpt.exists():  # resume after a restart
+            ck = torch.load(ckpt, weights_only=False)
+            net.load_state_dict(ck["net"])
+            opt.load_state_dict(ck["opt"])
+            best, start = ck["best"], ck["epoch"] + 1
+        for ep in range(start, a.epochs):
             net.train()
             rng = np.random.default_rng(ep)
             order = rng.permutation(tr)
@@ -139,6 +149,7 @@ def train(a) -> None:
                   flush=True)
             if vl < best[0]:
                 best = (vl, {k: v.clone() for k, v in net.state_dict().items()})
+            torch.save({"net": net.state_dict(), "opt": opt.state_dict(), "best": best, "epoch": ep}, ckpt)
         torch.save({"state": best[1], "plays": sorted(pi, key=pi.get), "n_feat": N_FEAT,
                     "meta": {"target": target, "val_loss": best[0], "windows": len(tr)}},
                    MODELS / f"recognizer_{target}.pt")
