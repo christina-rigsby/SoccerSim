@@ -71,3 +71,28 @@ def test_caller_team_runs_and_records():
     _, res = play_game(g, us_policy=pol)
     recs = res.decentral["records"]
     assert recs and all("aware_t" in r for r in recs)
+
+
+def test_style_behaviour_changes_how_a_team_defends():
+    """A high-pressing style defends higher and presses with more players than a low block (D-065)."""
+    from soccersim.dashboard.team_state import TeamView
+    from soccersim.executor.runner import team_directives
+    from soccersim.selfplay.policies import style_behaviour
+    from soccersim.sim.env import MatchEnv
+    from soccersim.decentral.moments import recorded_games, scenario_of
+
+    g = recorded_games(1)[0]
+    env = MatchEnv(randomise=True, record_frames=False)
+    out = {}
+    for style in ("high_press", "low_block_counter"):
+        env.reset(g["seed"], scenario_of(g))
+        st = env.state
+        team = 1 - st.possession if st.possession is not None else 1
+        st.memo[("behaviour", team)] = style_behaviour(style)
+        view = TeamView(st, team, env.ctx)
+        dirs = team_directives(view, None)
+        shape_x = np.mean([d.target[0] for p, d in dirs.items() if d.label == "shape"])
+        pressers = sum(d.label == "press" for d in dirs.values())
+        out[style] = (shape_x, pressers)
+    assert out["high_press"][0] > out["low_block_counter"][0] + 5
+    assert out["high_press"][1] >= out["low_block_counter"][1]

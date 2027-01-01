@@ -36,6 +36,12 @@ def style_temperature(style: str, league_cfg: dict | None = None) -> float:
     return float(cfg["scripted_styles"][style].get("temperature", DEFAULT_STYLE_TEMPERATURE))
 
 
+def style_behaviour(style: str, league_cfg: dict | None = None) -> dict[str, Any]:
+    """A scripted style's team behaviour (soccersim/controllers/behaviour.py); {} = the defaults."""
+    cfg = league_cfg or load_config("league")
+    return dict(cfg["scripted_styles"][style].get("behaviour") or {})
+
+
 def style_spec(style: str, league_cfg: dict | None = None) -> dict[str, Any]:
     """Policy spec of a scripted style, with the style's own selection temperature."""
     return {"id": style, "kind": "style", "style": style, "temperature": style_temperature(style, league_cfg)}
@@ -48,6 +54,11 @@ def check_styles(league_cfg: dict, library: dict[str, Play]) -> None:
         unknown = sorted(set(st.get("favour") or {}) - set(library))
         if unknown:
             raise ValueError(f"style {name!r} refers to unknown plays: {', '.join(unknown)}")
+        from ..controllers.behaviour import DEFAULTS
+
+        bad = sorted(set(st.get("behaviour") or {}) - set(DEFAULTS))
+        if bad:
+            raise ValueError(f"style {name!r} has unknown behaviour settings: {', '.join(bad)}")
     missing = sorted(set(league_cfg["held_out_styles"]) - set(styles))
     if missing:
         raise ValueError(f"held-out styles are not defined: {', '.join(missing)}")
@@ -82,8 +93,10 @@ def _make_policy(spec: dict[str, Any], library: dict[str, Play], rng: np.random.
     if kind == "library":
         return RankingPolicy(library, rng=rng, temperature=temp, name=spec.get("id", "library"))
     if kind == "style":
-        return RankingPolicy(library, rng=rng, temperature=temp, style=style_bonus(spec["style"]),
-                             name=spec.get("id", spec["style"]))
+        pol = RankingPolicy(library, rng=rng, temperature=temp, style=style_bonus(spec["style"]),
+                            name=spec.get("id", spec["style"]))
+        pol.behaviour = style_behaviour(spec["style"])  # its own way of defending (controllers/behaviour.py)
+        return pol
     if kind == "lookahead":
         from ..ranking.lookahead import LookaheadPolicy
 

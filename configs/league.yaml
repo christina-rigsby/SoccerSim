@@ -1,6 +1,7 @@
 # League configuration (spec §11 Phase C).
 
-# Opponent pool v9 (D-062: v8 plus run 7's five promoted plays in the library). v8 (D-060: v7 with skill-aware instincts: decisions depend on who the player
+# Opponent pool v10 (D-065: v9 with styles that also differ in how they defend and move the ball:
+# `behaviour`, soccersim/controllers/behaviour.py). v9 (D-062: v8 plus run 7's five promoted plays in the library). v8 (D-060: v7 with skill-aware instincts: decisions depend on who the player
 # is). v7 (D-059: v6 with blocked shots earning no reward; the reward settings are now
 # part of the pool). v6 (D-056: v5 under the fixed laws: pressure on every passer, blocked shots,
 # gradual fatigue; the simulator config is now part of the pool). v5 (D-053: v4 plus the branchy rewrites of five attacking plays and four failing
@@ -8,43 +9,60 @@
 # only continues from the previous run's generator when everything that defines the pool
 # (runs.pool_definition) is identical, so any change here is a deliberate version bump that
 # starts a new run lineage. Bump pool_version with it.
-pool_version: 9
+pool_version: 10
 
 # Scripted styles are library-only teams. They differ by play preferences, not formation:
 # every style draws its formation at random from `formations` each game, so the generator
 # cannot learn to read a style off the shape of the team (D-045).
 #   favour:      score bonus (EPV units) per library play; negative values make a style avoid it.
 #   temperature: softmax temperature over play scores; higher = less predictable.
+#   behaviour:   how the team defends and moves the ball outside its plays (line height, how far the
+#                block follows the ball, width, how many press and where, tackle eagerness, pass
+#                risk, roaming); soccersim/controllers/behaviour.py. Missing = the common defaults.
 scripted_styles:
   high_press:
     favour: {high_press_sideline_trap: 0.06, counterpress_five_seconds: 0.06, direct_counterattack: 0.03,
              low_block_box_protection: -0.04, recycle_possession: -0.03}
     temperature: 0.01
+    behaviour: {line_m: 18.0, follow_x: 0.60, width: 0.80, max_ahead_m: 25.0, pressers: 3, press_from_x: 52.5,
+                tackle_rate: 1.8, min_pass_p: 0.50, roam_m: 9.0}
   mid_block:
     favour: {mid_block_compact: 0.06, recycle_possession: 0.03, switch_of_play: 0.02,
              high_press_sideline_trap: -0.04, through_ball_behind_high_line: -0.02}
     temperature: 0.01
+    behaviour: {line_m: 0.0, follow_x: 0.40, width: 0.68, max_ahead_m: 12.0, pressers: 1, press_from_x: 15.0,
+                tackle_rate: 1.0, min_pass_p: 0.60, roam_m: 8.0}
   low_block_counter:
     favour: {low_block_box_protection: 0.06, direct_counterattack: 0.06,
              recycle_possession: -0.04, high_press_sideline_trap: -0.04, build_out_short_goal_kick: -0.03}
     temperature: 0.01
+    behaviour: {line_m: -15.0, follow_x: 0.20, width: 0.50, max_ahead_m: 6.0, pressers: 1, press_from_x: -25.0,
+                tackle_rate: 1.2, min_pass_p: 0.45, roam_m: 11.0}
   possession:
     favour: {third_man_combination: 0.04, switch_of_play: 0.04, recycle_possession: 0.04,
              build_out_short_goal_kick: 0.04, counterpress_five_seconds: 0.03,
              direct_counterattack: -0.04, through_ball_behind_high_line: -0.03}
     temperature: 0.01
+    behaviour: {line_m: 4.0, follow_x: 0.45, width: 0.75, max_ahead_m: 14.0, pressers: 1, press_from_x: 30.0,
+                tackle_rate: 0.9, min_pass_p: 0.68, roam_m: 7.0}
   direct:
     favour: {through_ball_behind_high_line: 0.06, direct_counterattack: 0.05, wide_overlap_cross: 0.02,
              mid_block_compact: 0.02, recycle_possession: -0.05, build_out_short_goal_kick: -0.04,
              one_two_wall_pass: -0.02}
     temperature: 0.01
+    behaviour: {line_m: -2.0, follow_x: 0.45, width: 0.80, max_ahead_m: 12.0, pressers: 1, press_from_x: 52.5,
+                tackle_rate: 1.3, min_pass_p: 0.42, roam_m: 12.0}
   wing_play:
     favour: {wide_overlap_cross: 0.06, switch_of_play: 0.05, counterpress_five_seconds: 0.02,
              one_two_wall_pass: -0.03, third_man_combination: -0.03}
     temperature: 0.01
+    behaviour: {line_m: 2.0, follow_x: 0.45, width: 0.90, max_ahead_m: 12.0, pressers: 1, press_from_x: 30.0,
+                tackle_rate: 1.0, min_pass_p: 0.55, roam_m: 10.0}
   chaotic:
     favour: {}
     temperature: 0.03
+    behaviour: {line_m: 6.0, follow_x: 0.50, width: 0.95, max_ahead_m: 18.0, pressers: 2, press_from_x: 52.5,
+                tackle_rate: 1.4, min_pass_p: 0.40, roam_m: 13.0}
 
 # Never trained against (not in Phase A data, not in the league pool); evaluation only.
 held_out_styles: [possession, wing_play]

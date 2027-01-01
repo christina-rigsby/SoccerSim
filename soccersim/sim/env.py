@@ -145,6 +145,8 @@ class MatchEnv:
                 state.memo[("no_instincts", team)] = True if keep is False else {"carrier", "off_ball"} - set(keep)
             if getattr(p, "skill_aware", True) is False:  # player-agnostic instincts (D-060)
                 state.memo[("no_skill", team)] = True
+            if getattr(p, "behaviour", None):  # a team's own way of defending (controllers/behaviour.py)
+                state.memo[("behaviour", team)] = dict(p.behaviour)
             if hasattr(p, "attach"):
                 p.attach(self, team)  # e.g. the look-ahead policy, which forks this env to try plays
         result = EpisodeResult(self.seed, self.scenario.to_dict(), list(state.score), 0.0, "time_limit",
@@ -358,6 +360,9 @@ class MatchEnv:
             if state.tackle_cooldown[j] > state.t or state.stun_until[j] > state.t:
                 continue
             rate = dc["intensity_rate"].get(modes[j], dc["intensity_rate"]["default"])
+            b = state.memo.get(("behaviour", team_of(j)))
+            if b:
+                rate *= float(b.get("tackle_rate", 1.0))
             if rate <= 0 or self.rng.random() > min(1.0, rate * dt / dc["attempt_interval_s"]):
                 continue
             state.tackle_cooldown[j] = state.t + dc["attempt_interval_s"]

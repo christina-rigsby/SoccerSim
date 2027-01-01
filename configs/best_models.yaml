@@ -8,3 +8,12 @@
 # plain library, run 5's +0.078 (reports/evaluation/best_models_pool_v5).
 selector: models_best/selector   # run 5's library-only learned selector (pool v5)
 main: models_best/main           # run 4's main agent (pool v3; +0.046 in the v5 library, run 5's +0.020)
+
+# The adopted play chooser per objective: team `best@<objective>` (or `best@objective` in
+# scripts/objectives.py) plays with it; objectives not listed use `selector`. Adopted with the
+# user's approval (D-064, D-065): the first expert-iteration network (iteration 0) for keeping the
+# ball 15 s (79% v 75% target under pool v9) and, though below its target, a chance within 3 min.
+# The networks are rebuilt under pool v10 (distinct styles) and copied here (tracked).
+objective_teams:
+  keep_15: {team: expert0@objective, checkpoint: models_best/expert/keep_15/iter_0}
+  chance_180: {team: expert0@objective, checkpoint: models_best/expert/chance_180/iter_0}

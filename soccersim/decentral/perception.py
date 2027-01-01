@@ -115,7 +115,7 @@ class TeamPerception:
             ball.pos = self.ball_estimate(state, k)
         b.ball = ball
         b.memo = {key: v for key, v in state.memo.items()
-                  if isinstance(key, tuple) and key and key[0] in ("no_skill", "no_instincts")}
+                  if isinstance(key, tuple) and key and key[0] in ("no_skill", "no_instincts", "behaviour")}
         return b
 
     def position_error(self, state: MatchState) -> np.ndarray:

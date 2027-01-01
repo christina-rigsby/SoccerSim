@@ -31,6 +31,8 @@ def shape_targets(state: MatchState, team: int, in_possession: bool, ball_frame:
     shift_x = shape_cfg["shift_x_in" if in_possession else "shift_x_out"]
     tgt[:, 0] = base[:, 0] + shift_x * ball_frame[0]
     gk = np.array([state.kinds[i] == "GK" for i in idx])
+    if not in_possession and shape_cfg.get("line_out_m"):
+        tgt[~gk, 0] += float(shape_cfg["line_out_m"])  # a team's own line height (controllers/behaviour.py)
     # Keeper: stays near goal, shades toward the ball.
     tgt[gk, 0] = -52.5 + np.clip(4.0 + 0.08 * (ball_frame[0] + 52.5), 3.0, 16.0)
     tgt[gk, 1] = np.clip(ball_frame[1] * 0.12, -3.0, 3.0)

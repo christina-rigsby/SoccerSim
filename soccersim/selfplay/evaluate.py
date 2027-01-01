@@ -69,6 +69,17 @@ def team_spec(name: str, models_dir: str | Path = "data/models") -> dict[str, An
     variant from ``plays/variants/<variant>/`` (e.g. ``library+defensive_plus``); ``@<objective>``
     on a look-ahead team scores its trials by that objective (e.g. ``lookahead_fast@keep_30``).
     """
+    if name.startswith("best@"):
+        # best@<objective>: the adopted play chooser for that objective (configs/best_models.yaml
+        # objective_teams, e.g. the distilled expert for keep_15); the best selector otherwise.
+        objective = name.split("@", 1)[1]
+        entry = (best_models().get("objective_teams") or {}).get(objective)
+        if not entry:
+            return {**team_spec("selector", models_dir), "id": name}
+        spec = team_spec(entry["team"].replace("@objective", f"@{objective}"), models_dir)
+        if entry.get("checkpoint"):
+            spec["checkpoint"] = str(ROOT / entry["checkpoint"])
+        return {**spec, "id": name}
     if name.startswith("expert") and "@" in name:
         # expert[<iteration>]@<objective>: the distilled network of that objective (selfplay/expert.py).
         from .expert import expert_spec

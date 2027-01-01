@@ -294,8 +294,9 @@ def test_pool_v2_styles_are_valid_and_two_are_held_out():
     check_styles(lc, load_library())
     assert len(lc["scripted_styles"]) == 7 and sorted(lc["held_out_styles"]) == ["possession", "wing_play"]
     assert style_spec("chaotic", lc)["temperature"] > style_spec("high_press", lc)["temperature"]
-    # Styles differ in what they do, never in formation (D-045).
-    assert all(set(st) <= {"favour", "temperature"} for st in lc["scripted_styles"].values())
+    # Styles differ in what they do (plays, and how they defend and move the ball: D-065), never in
+    # formation (D-045).
+    assert all(set(st) <= {"favour", "temperature", "behaviour"} for st in lc["scripted_styles"].values())
     bad = {**lc, "scripted_styles": {**lc["scripted_styles"], "x": {"favour": {"no_such_play": 0.1}}}}
     with pytest.raises(ValueError, match="no_such_play"):
         check_styles(bad, load_library())

@@ -75,11 +75,28 @@ def _memo(view: TeamView, key: str) -> dict:
 # -- ball carrier --------------------------------------------------------------------------
 
 
+def _with_behaviour(view: TeamView, cfg: dict, kind: str) -> dict:
+    """A team's own risk in passing and roaming (controllers/behaviour.py)."""
+    from ..controllers import behaviour as team_behaviour
+
+    b = team_behaviour.of(view.state, view.team)
+    if b is team_behaviour.DEFAULTS:
+        return cfg
+    if kind == "carrier" and b["min_pass_p"] is not None:
+        # The skill-aware threshold keeps its usual gap below the lane threshold.
+        gap = float(cfg.get("min_pass_p", 0.55)) - float(cfg.get("min_pass_p_own", 0.45))
+        return {**cfg, "min_pass_p": float(b["min_pass_p"]), "min_pass_p_own": float(b["min_pass_p"]) - gap}
+    if kind == "off_ball" and b["roam_m"] is not None:
+        return {**cfg, "radius_m": float(b["roam_m"])}
+    return cfg
+
+
 def carrier_instinct(view: TeamView, cfg: dict | None = None) -> Directive | None:
     """Directive for our ball carrier when no play directs it (None = keep the default)."""
     if cfg is None and not enabled_for(view, "carrier"):
         return None
     cfg = cfg if cfg is not None else (instincts_config().get("carrier") or {})
+    cfg = _with_behaviour(view, cfg, "carrier")
     if not cfg.get("enabled", False):
         return None
     h = view.holder
@@ -187,6 +204,7 @@ def off_ball_targets(view: TeamView, shape: dict[int, np.ndarray], bound: set[in
     if cfg is None and not enabled_for(view, "off_ball"):
         return {}
     cfg = cfg if cfg is not None else (instincts_config().get("off_ball") or {})
+    cfg = _with_behaviour(view, cfg, "off_ball")
     if not cfg.get("enabled", False) or view.possession != "us" or view.state.restart is not None:
         return {}
     mem = _memo(view, "off_ball")

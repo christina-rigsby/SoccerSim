@@ -19,6 +19,7 @@ from __future__ import annotations
 import numpy as np
 
 from ..controllers import Directive
+from ..controllers import behaviour as team_behaviour
 from ..controllers.base import FrameBallCommand
 from ..controllers.shape import shape_targets
 from ..dashboard.team_state import TeamView
@@ -33,7 +34,8 @@ def team_directives(view: TeamView, active: PlayInstance | list[PlayInstance] | 
     state = view.state
     plays = [p for p in (active if isinstance(active, list) else [active]) if p is not None]
     team = view.team
-    shape_cfg = view.ctx.formations["shape"]
+    beh = team_behaviour.of(state, team)
+    shape_cfg = team_behaviour.shape_cfg_for(view.ctx.formations["shape"], beh)
     out: dict[int, Directive] = {}
 
     rs = state.restart
@@ -89,8 +91,16 @@ def team_directives(view: TeamView, active: PlayInstance | list[PlayInstance] | 
                 out[int(p)].mode in ("press", "tackle", "jockey") for p in view.us if int(p) in bound
             )
             if not engaged_by_play and t_free.min() <= t_all.min() + 1e-9:
-                presser = free[int(np.argmin(t_free))]
-                out[presser] = Directive(carrier.copy(), 0.85, mode="press", label="press")
+                # The team's behaviour: how many press, and where (elsewhere the nearest delays).
+                order = np.argsort(t_free)
+                if carrier[0] <= float(beh["press_from_x"]):
+                    for i in order[: max(1, int(beh["pressers"]))]:
+                        out[free[int(i)]] = Directive(carrier.copy(), 0.85, mode="press", label="press")
+                else:
+                    goal = np.array([-52.5, 0.0])
+                    gap = goal - carrier
+                    spot = carrier + gap / max(float(np.hypot(*gap)), 1e-6) * 3.0
+                    out[free[int(order[0])]] = Directive(spot, 0.7, mode="jockey", label="delay")
 
     _reflexes(view, out)
     return out
