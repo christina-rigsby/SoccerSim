@@ -23,15 +23,59 @@
    "agreed_training_styles": 0.8030694224449485
   },
   "Caller (b): k by urgency (same total links)": {
-   "games": 20,
-   "xg": -0.09542500000000001,
-   "xg_se": 0.05825883844172441,
-   "gd": -0.1,
-   "gd_se": 0.09999999999999999,
-   "agreed": 0.768842406179489,
-   "messages": 7158.0,
+   "games": 70,
+   "xg": -0.08991571428571427,
+   "xg_se": 0.042081228886268605,
+   "gd": -0.08571428571428572,
+   "gd_se": 0.060168352985402886,
+   "agreed": 0.7499376619588581,
+   "messages": 7110.585714285714,
    "agreed_held_out": null,
-   "agreed_training_styles": 0.768842406179489
+   "agreed_training_styles": 0.7499376619588581
+  },
+  "Sensing: k by position": {
+   "games": 70,
+   "xg": 0.015795714285714284,
+   "xg_se": 0.03365383051336682,
+   "gd": -0.04285714285714286,
+   "gd_se": 0.06250702415424007,
+   "agreed": 0.5205573543798658,
+   "messages": 77097.87142857142,
+   "agreed_held_out": null,
+   "agreed_training_styles": 0.5205573543798658
+  },
+  "Sensing: k by urgency": {
+   "games": 70,
+   "xg": -0.010219999999999998,
+   "xg_se": 0.03271819829053675,
+   "gd": -0.11428571428571428,
+   "gd_se": 0.05947617141331808,
+   "agreed": 0.5177832764691519,
+   "messages": 77641.91428571429,
+   "agreed_held_out": null,
+   "agreed_training_styles": 0.5177832764691519
+  },
+  "Sensing: weight on committing actions 0.3": {
+   "games": 70,
+   "xg": 0.022699999999999998,
+   "xg_se": 0.03453001562837854,
+   "gd": -0.11428571428571428,
+   "gd_se": 0.0628609070960214,
+   "agreed": 0.5036113196750308,
+   "messages": 73235.44285714286,
+   "agreed_held_out": null,
+   "agreed_training_styles": 0.5036113196750308
+  },
+  "Sensing: weight on committing actions 0.6": {
+   "games": 70,
+   "xg": 0.0038528571428571453,
+   "xg_se": 0.04055633608157945,
+   "gd": -0.04285714285714286,
+   "gd_se": 0.07731443230962738,
+   "agreed": 0.5616122962242025,
+   "messages": 72973.8,
+   "agreed_held_out": null,
+   "agreed_training_styles": 0.5616122962242025
   }
  }
 }
