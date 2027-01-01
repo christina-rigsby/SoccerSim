@@ -1,0 +1,37 @@
+{
+ "Design choices not tested before (styles as in step 6: play preferences only)": {
+  "Caller (b): acknowledgements": {
+   "games": 70,
+   "xg": -0.04548714285714285,
+   "xg_se": 0.03172943183221454,
+   "gd": 0.0,
+   "gd_se": 0.06104676956673598,
+   "agreed": 0.7275963098469319,
+   "messages": 75429.9,
+   "agreed_held_out": null,
+   "agreed_training_styles": 0.7275963098469319
+  },
+  "Caller (b): k by position (same total links)": {
+   "games": 70,
+   "xg": -0.04924142857142858,
+   "xg_se": 0.03828396690683493,
+   "gd": -0.02857142857142857,
+   "gd_se": 0.07328841624051433,
+   "agreed": 0.8030694224449485,
+   "messages": 7551.971428571429,
+   "agreed_held_out": null,
+   "agreed_training_styles": 0.8030694224449485
+  },
+  "Caller (b): k by urgency (same total links)": {
+   "games": 20,
+   "xg": -0.09542500000000001,
+   "xg_se": 0.05825883844172441,
+   "gd": -0.1,
+   "gd_se": 0.09999999999999999,
+   "agreed": 0.768842406179489,
+   "messages": 7158.0,
+   "agreed_held_out": null,
+   "agreed_training_styles": 0.768842406179489
+  }
+ }
+}
