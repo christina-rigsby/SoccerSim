@@ -108,9 +108,11 @@ def _repo_game(spec):
 
     def cb(env, team, inst, rec):
         cands = {c["play_id"]: c for c in rec["candidates"]}
-        rep = [c for c in rec["candidates"] if c["play_id"].startswith("reposition") and c["feasible"]]
-        if not rep or len(out) >= 4:
+        rep = [c for c in rec["candidates"] if c["play_id"].startswith("reposition") and c["feasible"]
+               and sum(m["play"] == c["play_id"] for m in out) < 4]   # up to 4 moments per play per game
+        if not rep:
             return
+        rep = rep[int(env.state.t * 10) % len(rep):][:1]  # when several are available, take turns
         from soccersim.dashboard.team_state import TeamView
         from soccersim.executor.instance import PlayInstance
 

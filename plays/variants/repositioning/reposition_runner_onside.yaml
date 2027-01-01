@@ -1,8 +1,11 @@
 # Sets up through_ball_behind_high_line: the passer has time and their line is high, but the
-# runner is offside (that play's hard gate), so the runner checks back onside first.
+# runner is not in position to run in behind: offside (that play's hard gate) or more than 5 m short
+# of their last line. The runner gets onto the line, just onside, first.
+# v2: v1 needed the runner offside, which the team shape (attackers hold just onside) almost never
+# allows: available at 2 moments in 200 games (reports/decentral/preconditions).
 id: reposition_runner_onside
 name: Runner checks back onside
-version: 1
+version: 2
 phase: in_possession
 objective: progress_ball
 strategy: exploit_depth
@@ -14,7 +17,7 @@ roles:
   requires: {passing: 0.6, vision: 0.5}
   starts_with_ball: true
 - id: R2
-  desc: Runner dropping onside
+  desc: Runner getting onto the line, just onside
   hints: [ST, W_near, W_far]
   requires: {pace: 0.65}
 triggers:
@@ -24,21 +27,23 @@ triggers:
   - ball_in_zone: [mid_own.*, mid_opp.*]
   - line_height: {line: opp_last_line, gt: 35}
   - pressure_on: {ref: role:R1, gt: 3}
-  - not: {onside: R2}
+  - any:
+    - not: {onside: R2}
+    - not: {ahead_of: {a: role:R2, b: line:opp_last_line, by: -5}}
 steps:
 - id: s1
   actions:
   - {role: R1, type: carry, to: {anchor: ball, offset: [0, 0]}, speed: jog, protect: true}
-  - {role: R2, type: run_to, to: {anchor: line:opp_last_line, offset: [-2, 0]}, speed: fast}
+  - {role: R2, type: run_to, to: {anchor: line:opp_last_line, offset: [-1.5, 0]}, speed: fast}
   done_when:
     any:
-    - onside: R2
+    - all: [{onside: R2}, {ahead_of: {a: role:R2, b: line:opp_last_line, by: -3}}]
     - event: possession_lost
     - event: ball_out
   timeout_s: 3
   on_timeout: abort
 success:
-  all: [{possession: us}, {onside: R2}]
+  all: [{possession: us}, {onside: R2}, {ahead_of: {a: role:R2, b: line:opp_last_line, by: -3}}]
 abort:
   any: [{event: possession_lost}, {event: ball_out}, {pressure_on: {ref: role:R1, lt: 1.5}}]
 max_duration_s: 4
