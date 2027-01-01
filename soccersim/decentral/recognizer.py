@@ -122,13 +122,16 @@ def soft_target(info: dict, play_index: dict[str, int], s_tol: float = 0.10) -> 
 
 
 def perceive_window(g: dict, t_end: int, observer: int, rng: np.random.Generator, pcfg: dict,
-                    perfect: bool = False) -> np.ndarray:
-    """(WINDOW, 23, F) tokens of the window ending at tick ``t_end`` as ``observer`` sees it."""
+                    perfect: bool = False, side: str = "us") -> np.ndarray:
+    """(WINDOW, 23, F) tokens of the window ending at tick ``t_end`` as ``observer`` sees it.
+
+    ``side="them"``: the observer is the opponents' player ``observer`` (reading our plays); the
+    tokens still put the team running the play first."""
     us = g["us"]
     t0 = max(0, t_end - WINDOW - WARMUP + 1)
     n = t_end - t0 + 1
     pos, vel = g["pos"][t0:t_end + 1], g["vel"][t0:t_end + 1]
-    obs = us * N_PER_TEAM + observer
+    obs = (us if side == "us" else 1 - us) * N_PER_TEAM + observer
     est_p = pos[0].copy()
     est_v = vel[0].copy()
     noise = np.zeros((22, 2))

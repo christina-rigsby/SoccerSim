@@ -28,14 +28,17 @@ class Message:
     payload: dict[str, Any]
     id: int = field(default_factory=lambda: next(_ids))
     superseded: bool = False
+    channel: str = "call"  # "call" or "ack": a newer message supersedes only one on the same channel
 
 
 class Relay:
     def __init__(self, players: np.ndarray, k: int, f: float, rng: np.random.Generator, latency: float = 0.0,
-                 loss: float = 0.0, k_of: dict[int, int] | None = None) -> None:
+                 loss: float = 0.0, k_of: dict[int, int] | None = None, k_fn=None) -> None:
         self.players = [int(p) for p in players]
         self.k = int(k)
-        self.k_of = k_of or {}  # per-player k (design choice: different k by position or urgency)
+        self.k_of = k_of or {}  # per-player k (design choice: different k by position)
+        self.k_fn = k_fn        # k_fn(t) -> {player: k} at send time t (design choice: k by urgency)
+        self._k_now: dict[int, int] = {}
         self.f = float(f)
         self.latency = float(latency)
         self.loss = float(loss)
@@ -49,6 +52,8 @@ class Relay:
         self.t_last = None
 
     def k_for(self, p: int) -> int:
+        if p in self._k_now:
+            return int(self._k_now[p])
         return int(self.k_of.get(p, self.k))
 
     def _nearest(self, p: int, pos: np.ndarray, k: int) -> list[int]:
@@ -71,12 +76,13 @@ class Relay:
         self.held[q][m.id] = m
         self.received.setdefault(m.id, {})[q] = t
 
-    def originate(self, p: int, payload: dict[str, Any], pos: np.ndarray, t: float) -> Message:
-        old = self.latest.get(p)
+    def originate(self, p: int, payload: dict[str, Any], pos: np.ndarray, t: float,
+                  channel: str = "call") -> Message:
+        old = self.latest.get((p, channel))
         if old is not None:
             old.superseded = True
-        m = Message(p, t, payload)
-        self.latest[p] = m
+        m = Message(p, t, payload, channel=channel)
+        self.latest[(p, channel)] = m
         self._deliver(p, m, t)
         self._send(p, m, pos, t)
         return m
@@ -87,8 +93,10 @@ class Relay:
             self.in_flight = [x for x in self.in_flight if x[0] > t + 1e-9]
             for _, q, m in due:
                 self._deliver(q, m, t)
-        if self.k <= 0 and not self.k_of:
+        if self.k <= 0 and not self.k_of and self.k_fn is None:
             return
+        if self.k_fn is not None:
+            self._k_now = self.k_fn(t)
         for p in self.players:
             ph = self.phase[p]
             # A send time in (t - dt, t]?
@@ -98,5 +106,9 @@ class Relay:
                         self._send(p, m, pos, t)
 
     def heard(self, p: int) -> list[Message]:
-        """Live (not superseded) messages player p holds."""
-        return [m for m in self.held[p].values() if not m.superseded]
+        """Live (not superseded) calls player p holds."""
+        return [m for m in self.held[p].values() if not m.superseded and m.channel == "call"]
+
+    def acks(self, p: int) -> list[Message]:
+        """Acknowledgements player p holds."""
+        return [m for m in self.held[p].values() if m.channel == "ack"]

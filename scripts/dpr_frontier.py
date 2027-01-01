@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import multiprocessing as mp
 import sys
 import time
@@ -71,6 +72,14 @@ def call_value(events: list[dict], t0: float, us: int, attacking: bool) -> tuple
                 kept = True
                 break
     return xg, kept
+
+
+if os.environ.get("DPR_STYLES") == "v9":
+    # The styles as the study first used them (pool v9: play preferences only, no team behaviour),
+    # so new design choices pair with the step 6 games already played.
+    from soccersim.selfplay import policies as _policies
+
+    _policies.style_behaviour = lambda *a, **k: {}
 
 
 def make_team(team: str, k: int, f: float, seed: int, extra: dict):

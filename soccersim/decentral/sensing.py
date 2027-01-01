@@ -134,7 +134,22 @@ class SensingTeam(DecentralTeam):
             ps = np.array([b[6] for b in self.buf])
             xs.append(encode(P, V, VIS, B, own, fl, ps, kinds, self.team, int(self.players[k])))
         probs = self.rec.beliefs(np.stack(xs).astype(np.float32))
-        return [{p: float(probs[k, i]) for i, p in enumerate(self.rec.plays)} for k in range(N_PER_TEAM)]
+        out = [{p: float(probs[k, i]) for i, p in enumerate(self.rec.plays)} for k in range(N_PER_TEAM)]
+        w = float(self.ccfg.get("commit_weight", 0.0))
+        return [self._with_commits(k, b, w) for k, b in enumerate(out)] if w > 0 else out
+
+    def _with_commits(self, k: int, belief: dict[str, float], w: float) -> dict[str, float]:
+        """Design choice, the weight on committing actions: mix the recognizer's belief (gradual
+        movement) with what player k sees directly, the share of the teammates in view already acting
+        in each play (a visible first step). ``w`` = 0 is the recognizer alone."""
+        seen = [int(q) for j, q in enumerate(self.players) if j != k and self.perception.visible[k, int(q)]]
+        on = [self.current[q].play.id for q in seen
+              if self.current.get(q) is not None and not self.current[q].ended and q in self.current[q].bound_players]
+        if not on:
+            return belief
+        e = {pid: on.count(pid) / len(on) for pid in set(on)}
+        keys = set(belief) | set(e)
+        return {pid: (1 - w) * belief.get(pid, 0.0) + w * e.get(pid, 0.0) for pid in keys}
 
     # -- the loop -----------------------------------------------------------------------------
 

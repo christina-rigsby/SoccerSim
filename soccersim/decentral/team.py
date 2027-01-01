@@ -26,19 +26,44 @@ from .comms import Relay
 from .perception import TeamPerception
 
 
+def spread_links(w: np.ndarray, k: int) -> list[int]:
+    """Spread 11 k links over the players in proportion to ``w`` (largest remainder; each 1..10)."""
+    n = len(w)
+    total = k * n
+    share = w / w.sum() * total
+    out = np.clip(np.floor(share), 1, n - 1).astype(int)
+    rem = share - out
+    while out.sum() < total:
+        i = int(np.argmax(np.where(out < n - 1, rem, -np.inf)))
+        out[i] += 1
+        rem[i] = -np.inf
+    while out.sum() > total:
+        i = int(np.argmin(np.where(out > 1, rem, np.inf)))
+        out[i] -= 1
+        rem[i] = np.inf
+    return out.tolist()
+
+
 class DecentralTeam:
     own_loop = True
 
     def __init__(self, library: dict, rng: np.random.Generator | None = None, cfg: dict | None = None,
                  name: str = "decentral", k: int | None = None, f: float | None = None,
-                 perfect_view: bool = False, rank_cfg: dict | None = None) -> None:
+                 perfect_view: bool = False, rank_cfg: dict | None = None, k_alloc: str | None = None,
+                 perception_overrides: dict | None = None) -> None:
         self.library = library
         self.cfg = cfg or load_config("decentral")
+        if perception_overrides:  # the information-quality extension: sight distance, noise
+            self.cfg = {**self.cfg, "perception": {**self.cfg["perception"], **perception_overrides}}
         self.rng = rng or np.random.default_rng(0)
         self.name = name
         self.k = self.cfg["comms"]["k"] if k is None else k
         self.f = self.cfg["comms"]["f"] if f is None else f
         self.perfect_view = perfect_view
+        # How the team's links are spread (design choice; the same total, 11 k, in every case):
+        # uniform (k each), position (central players more, the keeper fewest), urgency (the most
+        # urgent players now the most, re-spread every f seconds).
+        self.k_alloc = k_alloc or self.cfg["comms"].get("k_alloc", "uniform")
         self.ranker = RankingPolicy(library, rng=np.random.default_rng(self.rng.integers(1 << 31)), cfg=rank_cfg,
                                     temperature=0.0, name=name)
         self.env = None
@@ -53,7 +78,9 @@ class DecentralTeam:
         seed = int(self.rng.integers(1 << 31))
         c = self.cfg["comms"]
         self.relay = Relay(self.players, self.k, self.f, np.random.default_rng(seed), c.get("latency_s", 0.0),
-                           c.get("loss", 0.0), self.k_of())
+                           c.get("loss", 0.0), self.k_of(),
+                           k_fn=self._k_by_urgency if self.k_alloc == "urgency" and self.k > 0 else None)
+        self._k_urg_t, self._k_urg = -1e9, {}
         self.perception = TeamPerception(team, seed + 1, self.cfg, env.ctx.formations, perfect=self.perfect_view)
         self.current: dict[int, PlayInstance | None] = {int(p): None for p in self.players}
         self.live: list[PlayInstance] = []
@@ -61,8 +88,24 @@ class DecentralTeam:
         self.prev_poss = env.state.possession
         self.started = False
 
+    POSITION_WEIGHT = {"GK": 0.25, "CB": 1.0, "FB": 0.75, "DM": 1.5, "CM": 1.5, "AM": 1.25, "W": 0.75, "ST": 0.75}
+
     def k_of(self) -> dict[int, int]:
-        return {}
+        if self.k_alloc != "position" or self.k <= 0:
+            return {}
+        w = [self.POSITION_WEIGHT.get(self.env.state.kinds[p], 1.0) for p in self.players]
+        return dict(zip(map(int, self.players), spread_links(np.array(w), self.k)))
+
+    def _k_by_urgency(self, t: float) -> dict[int, int]:
+        if t - self._k_urg_t >= self.f - 1e-9:
+            from .urgency import compute as compute_urgency
+
+            u = compute_urgency(TeamView(self.env.state, self.team, self.env.ctx)).urgency
+            rank = np.argsort(np.argsort(-u))               # 0 = most urgent
+            w = np.linspace(2.0, 0.25, len(u))[rank]
+            self._k_urg = dict(zip(map(int, self.players), spread_links(w, self.k)))
+            self._k_urg_t = t
+        return self._k_urg
 
     def reset(self) -> None:
         self.ranker.reset()

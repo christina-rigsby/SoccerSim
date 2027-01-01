@@ -28,11 +28,17 @@ comms:
   f: 0.5
   latency_s: 0.0
   loss: 0.0
+  k_alloc: uniform         # uniform | position | urgency: how the 11 k links are spread (design choice)
 
 # Play calling without sensing (soccersim/decentral/caller.py).
 caller:
   designated: CM           # slot kind of the designated caller (the most central one); or "ball_holder"
   hold_down_s: 0.0         # a new call cannot replace a recent one for this long (design choice)
+  acks: false              # acknowledgements (design choice): players confirm a call; the caller
+                           # does not replace a call not yet confirmed by every role player (up to
+                           # ack_wait_s) and re-sends it if confirmations are missing after ack_resend_s
+  ack_wait_s: 3.0
+  ack_resend_s: 1.0
 
 # Consensus with sensing (soccersim/decentral/consensus.py).
 consensus:
@@ -44,4 +50,6 @@ consensus:
   switch_margin: 0.02      # the ranking's preemption margin
   gate_samples: 4          # belief samples used to estimate each gate's probability
   rescore_s: 0.5           # how often each player re-scores the plays (cost; beliefs update every tick)
+  commit_weight: 0.0       # weight on committing actions: belief = (1-w) recognizer + w share of the
+                           # teammates in view acting in each play (design choice; 0 = recognizer only)
   confidence: 0.6          # recognizer belief needed to count a teammate as committed to a play
