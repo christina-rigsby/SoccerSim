@@ -77,5 +77,62 @@
    "agreed_held_out": null,
    "agreed_training_styles": 0.5616122962242025
   }
+ },
+ "Step 6 again against the distinct styles (pool v10, D-065)": {
+  "No coordination (instincts only)": {
+   "games": 70,
+   "xg": 0.16383714285714285,
+   "xg_se": 0.049641753537638354,
+   "gd": 0.2,
+   "gd_se": 0.10494995356656042,
+   "agreed": NaN,
+   "messages": 0.0,
+   "agreed_held_out": null,
+   "agreed_training_styles": NaN
+  },
+  "Without sensing (a) perfect-view caller": {
+   "games": 70,
+   "xg": -0.055904285714285705,
+   "xg_se": 0.044745827682275606,
+   "gd": 0.04285714285714286,
+   "gd_se": 0.0849691559814776,
+   "agreed": 0.7466464595221626,
+   "messages": 6838.542857142857,
+   "agreed_held_out": null,
+   "agreed_training_styles": 0.7466464595221626
+  },
+  "Without sensing (b) degraded-view caller": {
+   "games": 70,
+   "xg": -0.03576571428571429,
+   "xg_se": 0.05051903844991093,
+   "gd": -0.05714285714285714,
+   "gd_se": 0.08843173382264775,
+   "agreed": 0.7477254690524955,
+   "messages": 6855.128571428571,
+   "agreed_held_out": null,
+   "agreed_training_styles": 0.7477254690524955
+  },
+  "With sensing": {
+   "games": 70,
+   "xg": 0.03305,
+   "xg_se": 0.06281373647259039,
+   "gd": -0.04285714285714286,
+   "gd_se": 0.08249653806831189,
+   "agreed": 0.5370043042890504,
+   "messages": 72892.97142857143,
+   "agreed_held_out": null,
+   "agreed_training_styles": 0.5370043042890504
+  },
+  "Sensing only (k = 0)": {
+   "games": 70,
+   "xg": -0.05468,
+   "xg_se": 0.05742216976154962,
+   "gd": -0.08571428571428572,
+   "gd_se": 0.0832637982592793,
+   "agreed": 0.6004023585612528,
+   "messages": 0.0,
+   "agreed_held_out": null,
+   "agreed_training_styles": 0.6004023585612528
+  }
  }
 }

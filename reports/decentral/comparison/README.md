@@ -16,6 +16,18 @@ Baseline: caller-b_cmp, sensing_cmp.
 | Sensing: weight on committing actions 0.3 | 70 | +0.023 ± 0.035 | -0.11 ± 0.06 | 50% | 73,235 |
 | Sensing: weight on committing actions 0.6 | 70 | +0.004 ± 0.041 | -0.04 ± 0.08 | 56% | 72,974 |
 
+## Step 6 again against the distinct styles (pool v10, D-065)
+
+Baseline: central_cmp_v10.
+
+| Team or change | Games | Paired xG | Paired goals | Agreed in time | Messages/game |
+|---|---|---|---|---|---|
+| No coordination (instincts only) ** | 70 | +0.164 ± 0.050 | +0.20 ± 0.10 | nan% | 0 |
+| Without sensing (a) perfect-view caller | 70 | -0.056 ± 0.045 | +0.04 ± 0.08 | 75% | 6,839 |
+| Without sensing (b) degraded-view caller | 70 | -0.036 ± 0.051 | -0.06 ± 0.09 | 75% | 6,855 |
+| With sensing | 70 | +0.033 ± 0.063 | -0.04 ± 0.08 | 54% | 72,893 |
+| Sensing only (k = 0) | 70 | -0.055 ± 0.057 | -0.09 ± 0.08 | 60% | 0 |
+
 ## Extension: held-out styles
 
 Share of calls agreed in time, against the training styles and against the two held-out styles (possession, wing play).
@@ -25,3 +37,6 @@ Share of calls agreed in time, against the training styles and against the two h
 | caller-a_cmp | 75% | nan% |
 | caller-b_cmp | 73% | nan% |
 | sensing_cmp | 50% | nan% |
+| caller-a_cmp_v10 | 75% | nan% |
+| caller-b_cmp_v10 | 75% | nan% |
+| sensing_cmp_v10 | 54% | nan% |
