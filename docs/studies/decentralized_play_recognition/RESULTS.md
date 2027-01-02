@@ -263,7 +263,11 @@ observer whether it has a role and where it will be in 2 s:
 The runner play (v2) now triggers when the runner is offside or more than 5 m short of their last line.
 It stays rare, because it inherits the through ball's other triggers (a midfielder or near-side centre
 back on the ball with time, their line high): the through ball itself is available at about 1% of the
-central system's decisions. Re-test: `reports/decentral/repositioning/`.
+central system's decisions. Re-test (200 games, distinct styles, `reports/decentral/repositioning/`): it
+was available at 38 moments (v1: 2). Against the best play in reach (usually the through ball itself):
+xG −0.006 ± 0.005, possession kept +0.049 ± 0.027 (about two standard errors), and the runner got
+into position in only 18% of replays. The overlap runner play: xG −0.004 ± 0.006, kept +0.002 ± 0.009
+(162 moments). Repositioning first still brings no measurable gain in chances.
 
 ### What the follow-ups change
 
