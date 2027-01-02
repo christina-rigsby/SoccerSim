@@ -71,11 +71,13 @@ def team_spec(name: str, models_dir: str | Path = "data/models") -> dict[str, An
     """
     if name.startswith("best@"):
         # best@<objective>: the adopted play chooser for that objective (configs/best_models.yaml
-        # objective_teams, e.g. the distilled expert for keep_15); the best selector otherwise.
+        # objective_teams, e.g. the distilled expert for keep_15); otherwise the current pool's
+        # selector (selector_latest): the stored best selector (models_best/selector, pool v5)
+        # knows only 33 of the library's 38 play identities and cannot run in it (D-065).
         objective = name.split("@", 1)[1]
         entry = (best_models().get("objective_teams") or {}).get(objective)
         if not entry:
-            return {**team_spec("selector", models_dir), "id": name}
+            return {**team_spec("selector_latest", models_dir), "id": name}
         spec = team_spec(entry["team"].replace("@objective", f"@{objective}"), models_dir)
         if entry.get("checkpoint"):
             spec["checkpoint"] = str(ROOT / entry["checkpoint"])
