@@ -1,18 +1,12 @@
 {
-  "saved": "2026-11-20 04:27 UTC",
+  "saved": "2027-01-02 02:51 UTC",
   "files": [
     "models/critic.pt",
     "models/response.pt",
-    "models/generator.pt",
-    "models/generator_ref.pt",
     "models/meta.json",
     "models/critic_metrics.json",
-    "models/generator_metrics.json",
-    "models/mutation_filter_cache.pkl",
-    "models/selector/",
-    "models/runs/run_8/",
     "pipeline_state/"
   ],
-  "pool_fingerprint": "38a04fce1636",
-  "latest_run": "run_8"
+  "pool_fingerprint": "9c4fd33a087b",
+  "latest_run": null
 }
