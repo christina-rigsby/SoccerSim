@@ -1,0 +1,815 @@
+{
+ "baseline": "library",
+ "rows": [
+  {
+   "objective": "keep_15",
+   "condition": "fresh",
+   "team": "best@objective",
+   "opp": "chaotic",
+   "n": 100,
+   "rate": 0.66,
+   "lo": 0.5627754565831095,
+   "hi": 0.74538620502457
+  },
+  {
+   "objective": "keep_15",
+   "condition": "fresh",
+   "team": "best@objective",
+   "opp": "direct",
+   "n": 100,
+   "rate": 0.78,
+   "lo": 0.6892946528499969,
+   "hi": 0.849988254963442
+  },
+  {
+   "objective": "keep_15",
+   "condition": "fresh",
+   "team": "best@objective",
+   "opp": "high_press",
+   "n": 100,
+   "rate": 0.49,
+   "lo": 0.3942183009238615,
+   "hi": 0.5865215952256586
+  },
+  {
+   "objective": "keep_15",
+   "condition": "fresh",
+   "team": "best@objective",
+   "opp": "low_block_counter",
+   "n": 100,
+   "rate": 0.79,
+   "lo": 0.7001985069803768,
+   "hi": 0.8583445046835422
+  },
+  {
+   "objective": "keep_15",
+   "condition": "fresh",
+   "team": "best@objective",
+   "opp": "mid_block",
+   "n": 100,
+   "rate": 0.75,
+   "lo": 0.6569535362992417,
+   "hi": 0.8245490599627573
+  },
+  {
+   "objective": "keep_15",
+   "condition": "fresh",
+   "team": "best@objective",
+   "opp": "possession",
+   "n": 100,
+   "rate": 0.77,
+   "lo": 0.6784543514317231,
+   "hi": 0.841568452531236
+  },
+  {
+   "objective": "keep_15",
+   "condition": "fresh",
+   "team": "best@objective",
+   "opp": "wing_play",
+   "n": 100,
+   "rate": 0.73,
+   "lo": 0.6356769977376873,
+   "hi": 0.8073053908233518
+  },
+  {
+   "objective": "keep_15",
+   "condition": "fresh",
+   "team": "library",
+   "opp": "chaotic",
+   "n": 100,
+   "rate": 0.26,
+   "lo": 0.18404578126986462,
+   "hi": 0.35371172631861636
+  },
+  {
+   "objective": "keep_15",
+   "condition": "fresh",
+   "team": "library",
+   "opp": "direct",
+   "n": 100,
+   "rate": 0.29,
+   "lo": 0.21014706973984146,
+   "hi": 0.38539074940007934
+  },
+  {
+   "objective": "keep_15",
+   "condition": "fresh",
+   "team": "library",
+   "opp": "high_press",
+   "n": 100,
+   "rate": 0.19,
+   "lo": 0.1251465399270426,
+   "hi": 0.27779024070807856
+  },
+  {
+   "objective": "keep_15",
+   "condition": "fresh",
+   "team": "library",
+   "opp": "low_block_counter",
+   "n": 100,
+   "rate": 0.41,
+   "lo": 0.31867157095664655,
+   "hi": 0.5079874943890338
+  },
+  {
+   "objective": "keep_15",
+   "condition": "fresh",
+   "team": "library",
+   "opp": "mid_block",
+   "n": 100,
+   "rate": 0.32,
+   "lo": 0.2366901081545688,
+   "hi": 0.4166280225367919
+  },
+  {
+   "objective": "keep_15",
+   "condition": "fresh",
+   "team": "library",
+   "opp": "possession",
+   "n": 100,
+   "rate": 0.29,
+   "lo": 0.21014706973984146,
+   "hi": 0.38539074940007934
+  },
+  {
+   "objective": "keep_15",
+   "condition": "fresh",
+   "team": "library",
+   "opp": "wing_play",
+   "n": 100,
+   "rate": 0.22,
+   "lo": 0.15001174503655804,
+   "hi": 0.3107053471500031
+  },
+  {
+   "objective": "keep_15",
+   "condition": "fresh",
+   "team": "selector_latest",
+   "opp": "chaotic",
+   "n": 100,
+   "rate": 0.41,
+   "lo": 0.31867157095664655,
+   "hi": 0.5079874943890338
+  },
+  {
+   "objective": "keep_15",
+   "condition": "fresh",
+   "team": "selector_latest",
+   "opp": "direct",
+   "n": 100,
+   "rate": 0.48,
+   "lo": 0.38464384320080547,
+   "hi": 0.5768359490982345
+  },
+  {
+   "objective": "keep_15",
+   "condition": "fresh",
+   "team": "selector_latest",
+   "opp": "high_press",
+   "n": 100,
+   "rate": 0.4,
+   "lo": 0.3093997461136028,
+   "hi": 0.4979992153815976
+  },
+  {
+   "objective": "keep_15",
+   "condition": "fresh",
+   "team": "selector_latest",
+   "opp": "low_block_counter",
+   "n": 100,
+   "rate": 0.63,
+   "lo": 0.5322034757513312,
+   "hi": 0.7181778743049083
+  },
+  {
+   "objective": "keep_15",
+   "condition": "fresh",
+   "team": "selector_latest",
+   "opp": "mid_block",
+   "n": 100,
+   "rate": 0.63,
+   "lo": 0.5322034757513312,
+   "hi": 0.7181778743049083
+  },
+  {
+   "objective": "keep_15",
+   "condition": "fresh",
+   "team": "selector_latest",
+   "opp": "possession",
+   "n": 100,
+   "rate": 0.59,
+   "lo": 0.4920125056109662,
+   "hi": 0.6813284290433533
+  },
+  {
+   "objective": "keep_15",
+   "condition": "fresh",
+   "team": "selector_latest",
+   "opp": "wing_play",
+   "n": 100,
+   "rate": 0.63,
+   "lo": 0.5322034757513312,
+   "hi": 0.7181778743049083
+  },
+  {
+   "objective": "shot_60",
+   "condition": "fresh",
+   "team": "best@objective",
+   "opp": "chaotic",
+   "n": 100,
+   "rate": 0.68,
+   "lo": 0.5833719774632081,
+   "hi": 0.7633098918454312
+  },
+  {
+   "objective": "shot_60",
+   "condition": "fresh",
+   "team": "best@objective",
+   "opp": "direct",
+   "n": 100,
+   "rate": 0.72,
+   "lo": 0.6251178763865427,
+   "hi": 0.7986044083240164
+  },
+  {
+   "objective": "shot_60",
+   "condition": "fresh",
+   "team": "best@objective",
+   "opp": "high_press",
+   "n": 100,
+   "rate": 0.68,
+   "lo": 0.5833719774632081,
+   "hi": 0.7633098918454312
+  },
+  {
+   "objective": "shot_60",
+   "condition": "fresh",
+   "team": "best@objective",
+   "opp": "low_block_counter",
+   "n": 100,
+   "rate": 0.73,
+   "lo": 0.6356769977376873,
+   "hi": 0.8073053908233518
+  },
+  {
+   "objective": "shot_60",
+   "condition": "fresh",
+   "team": "best@objective",
+   "opp": "mid_block",
+   "n": 100,
+   "rate": 0.72,
+   "lo": 0.6251178763865427,
+   "hi": 0.7986044083240164
+  },
+  {
+   "objective": "shot_60",
+   "condition": "fresh",
+   "team": "best@objective",
+   "opp": "possession",
+   "n": 100,
+   "rate": 0.68,
+   "lo": 0.5833719774632081,
+   "hi": 0.7633098918454312
+  },
+  {
+   "objective": "shot_60",
+   "condition": "fresh",
+   "team": "best@objective",
+   "opp": "wing_play",
+   "n": 100,
+   "rate": 0.68,
+   "lo": 0.5833719774632081,
+   "hi": 0.7633098918454312
+  },
+  {
+   "objective": "shot_60",
+   "condition": "fresh",
+   "team": "library",
+   "opp": "chaotic",
+   "n": 100,
+   "rate": 0.7,
+   "lo": 0.6041496156718804,
+   "hi": 0.7810524613377188
+  },
+  {
+   "objective": "shot_60",
+   "condition": "fresh",
+   "team": "library",
+   "opp": "direct",
+   "n": 100,
+   "rate": 0.74,
+   "lo": 0.6462882736813838,
+   "hi": 0.8159542187301354
+  },
+  {
+   "objective": "shot_60",
+   "condition": "fresh",
+   "team": "library",
+   "opp": "high_press",
+   "n": 100,
+   "rate": 0.69,
+   "lo": 0.5937376052204429,
+   "hi": 0.7722043679386762
+  },
+  {
+   "objective": "shot_60",
+   "condition": "fresh",
+   "team": "library",
+   "opp": "low_block_counter",
+   "n": 100,
+   "rate": 0.77,
+   "lo": 0.6784543514317231,
+   "hi": 0.841568452531236
+  },
+  {
+   "objective": "shot_60",
+   "condition": "fresh",
+   "team": "library",
+   "opp": "mid_block",
+   "n": 100,
+   "rate": 0.68,
+   "lo": 0.5833719774632081,
+   "hi": 0.7633098918454312
+  },
+  {
+   "objective": "shot_60",
+   "condition": "fresh",
+   "team": "library",
+   "opp": "possession",
+   "n": 100,
+   "rate": 0.7,
+   "lo": 0.6041496156718804,
+   "hi": 0.7810524613377188
+  },
+  {
+   "objective": "shot_60",
+   "condition": "fresh",
+   "team": "library",
+   "opp": "wing_play",
+   "n": 100,
+   "rate": 0.68,
+   "lo": 0.5833719774632081,
+   "hi": 0.7633098918454312
+  },
+  {
+   "objective": "shot_60",
+   "condition": "fresh",
+   "team": "selector_latest",
+   "opp": "chaotic",
+   "n": 100,
+   "rate": 0.68,
+   "lo": 0.5833719774632081,
+   "hi": 0.7633098918454312
+  },
+  {
+   "objective": "shot_60",
+   "condition": "fresh",
+   "team": "selector_latest",
+   "opp": "direct",
+   "n": 100,
+   "rate": 0.72,
+   "lo": 0.6251178763865427,
+   "hi": 0.7986044083240164
+  },
+  {
+   "objective": "shot_60",
+   "condition": "fresh",
+   "team": "selector_latest",
+   "opp": "high_press",
+   "n": 100,
+   "rate": 0.68,
+   "lo": 0.5833719774632081,
+   "hi": 0.7633098918454312
+  },
+  {
+   "objective": "shot_60",
+   "condition": "fresh",
+   "team": "selector_latest",
+   "opp": "low_block_counter",
+   "n": 100,
+   "rate": 0.73,
+   "lo": 0.6356769977376873,
+   "hi": 0.8073053908233518
+  },
+  {
+   "objective": "shot_60",
+   "condition": "fresh",
+   "team": "selector_latest",
+   "opp": "mid_block",
+   "n": 100,
+   "rate": 0.72,
+   "lo": 0.6251178763865427,
+   "hi": 0.7986044083240164
+  },
+  {
+   "objective": "shot_60",
+   "condition": "fresh",
+   "team": "selector_latest",
+   "opp": "possession",
+   "n": 100,
+   "rate": 0.68,
+   "lo": 0.5833719774632081,
+   "hi": 0.7633098918454312
+  },
+  {
+   "objective": "shot_60",
+   "condition": "fresh",
+   "team": "selector_latest",
+   "opp": "wing_play",
+   "n": 100,
+   "rate": 0.68,
+   "lo": 0.5833719774632081,
+   "hi": 0.7633098918454312
+  },
+  {
+   "objective": "win_back_20",
+   "condition": "fresh",
+   "team": "best@objective",
+   "opp": "chaotic",
+   "n": 100,
+   "rate": 0.84,
+   "lo": 0.7557955544110557,
+   "hi": 0.8990479765052628
+  },
+  {
+   "objective": "win_back_20",
+   "condition": "fresh",
+   "team": "best@objective",
+   "opp": "direct",
+   "n": 100,
+   "rate": 0.83,
+   "lo": 0.7445181876635703,
+   "hi": 0.8910652394022684
+  },
+  {
+   "objective": "win_back_20",
+   "condition": "fresh",
+   "team": "best@objective",
+   "opp": "high_press",
+   "n": 100,
+   "rate": 0.86,
+   "lo": 0.7786263961619276,
+   "hi": 0.914737342455351
+  },
+  {
+   "objective": "win_back_20",
+   "condition": "fresh",
+   "team": "best@objective",
+   "opp": "low_block_counter",
+   "n": 100,
+   "rate": 0.82,
+   "lo": 0.7333246397578691,
+   "hi": 0.8829986834574896
+  },
+  {
+   "objective": "win_back_20",
+   "condition": "fresh",
+   "team": "best@objective",
+   "opp": "mid_block",
+   "n": 100,
+   "rate": 0.66,
+   "lo": 0.5627754565831095,
+   "hi": 0.74538620502457
+  },
+  {
+   "objective": "win_back_20",
+   "condition": "fresh",
+   "team": "best@objective",
+   "opp": "possession",
+   "n": 100,
+   "rate": 0.59,
+   "lo": 0.4920125056109662,
+   "hi": 0.6813284290433533
+  },
+  {
+   "objective": "win_back_20",
+   "condition": "fresh",
+   "team": "best@objective",
+   "opp": "wing_play",
+   "n": 100,
+   "rate": 0.78,
+   "lo": 0.6892946528499969,
+   "hi": 0.849988254963442
+  },
+  {
+   "objective": "win_back_20",
+   "condition": "fresh",
+   "team": "library",
+   "opp": "chaotic",
+   "n": 100,
+   "rate": 0.8,
+   "lo": 0.7111690380734977,
+   "hi": 0.8666340774409013
+  },
+  {
+   "objective": "win_back_20",
+   "condition": "fresh",
+   "team": "library",
+   "opp": "direct",
+   "n": 100,
+   "rate": 0.84,
+   "lo": 0.7557955544110557,
+   "hi": 0.8990479765052628
+  },
+  {
+   "objective": "win_back_20",
+   "condition": "fresh",
+   "team": "library",
+   "opp": "high_press",
+   "n": 100,
+   "rate": 0.86,
+   "lo": 0.7786263961619276,
+   "hi": 0.914737342455351
+  },
+  {
+   "objective": "win_back_20",
+   "condition": "fresh",
+   "team": "library",
+   "opp": "low_block_counter",
+   "n": 100,
+   "rate": 0.83,
+   "lo": 0.7445181876635703,
+   "hi": 0.8910652394022684
+  },
+  {
+   "objective": "win_back_20",
+   "condition": "fresh",
+   "team": "library",
+   "opp": "mid_block",
+   "n": 100,
+   "rate": 0.71,
+   "lo": 0.6146092505999207,
+   "hi": 0.7898529302601586
+  },
+  {
+   "objective": "win_back_20",
+   "condition": "fresh",
+   "team": "library",
+   "opp": "possession",
+   "n": 100,
+   "rate": 0.7,
+   "lo": 0.6041496156718804,
+   "hi": 0.7810524613377188
+  },
+  {
+   "objective": "win_back_20",
+   "condition": "fresh",
+   "team": "library",
+   "opp": "wing_play",
+   "n": 100,
+   "rate": 0.79,
+   "lo": 0.7001985069803768,
+   "hi": 0.8583445046835422
+  },
+  {
+   "objective": "win_back_20",
+   "condition": "fresh",
+   "team": "selector_latest",
+   "opp": "chaotic",
+   "n": 100,
+   "rate": 0.84,
+   "lo": 0.7557955544110557,
+   "hi": 0.8990479765052628
+  },
+  {
+   "objective": "win_back_20",
+   "condition": "fresh",
+   "team": "selector_latest",
+   "opp": "direct",
+   "n": 100,
+   "rate": 0.83,
+   "lo": 0.7445181876635703,
+   "hi": 0.8910652394022684
+  },
+  {
+   "objective": "win_back_20",
+   "condition": "fresh",
+   "team": "selector_latest",
+   "opp": "high_press",
+   "n": 100,
+   "rate": 0.86,
+   "lo": 0.7786263961619276,
+   "hi": 0.914737342455351
+  },
+  {
+   "objective": "win_back_20",
+   "condition": "fresh",
+   "team": "selector_latest",
+   "opp": "low_block_counter",
+   "n": 100,
+   "rate": 0.82,
+   "lo": 0.7333246397578691,
+   "hi": 0.8829986834574896
+  },
+  {
+   "objective": "win_back_20",
+   "condition": "fresh",
+   "team": "selector_latest",
+   "opp": "mid_block",
+   "n": 100,
+   "rate": 0.66,
+   "lo": 0.5627754565831095,
+   "hi": 0.74538620502457
+  },
+  {
+   "objective": "win_back_20",
+   "condition": "fresh",
+   "team": "selector_latest",
+   "opp": "possession",
+   "n": 100,
+   "rate": 0.59,
+   "lo": 0.4920125056109662,
+   "hi": 0.6813284290433533
+  },
+  {
+   "objective": "win_back_20",
+   "condition": "fresh",
+   "team": "selector_latest",
+   "opp": "wing_play",
+   "n": 100,
+   "rate": 0.78,
+   "lo": 0.6892946528499969,
+   "hi": 0.849988254963442
+  }
+ ],
+ "headline": [
+  {
+   "objective": "keep_15",
+   "condition": "fresh",
+   "team": "best@objective",
+   "overall": [
+    0.71,
+    0.6753109202507518,
+    0.7423967003275146
+   ],
+   "weakest": {
+    "opp": "high_press",
+    "rate": 0.49,
+    "lo": 0.3942183009238615,
+    "hi": 0.5865215952256586
+   },
+   "beats_baseline_everywhere": true
+  },
+  {
+   "objective": "keep_15",
+   "condition": "fresh",
+   "team": "library",
+   "overall": [
+    0.28285714285714286,
+    0.2507472175860008,
+    0.31733741963919315
+   ],
+   "weakest": {
+    "opp": "high_press",
+    "rate": 0.19,
+    "lo": 0.1251465399270426,
+    "hi": 0.27779024070807856
+   },
+   "beats_baseline_everywhere": null
+  },
+  {
+   "objective": "keep_15",
+   "condition": "fresh",
+   "team": "selector_latest",
+   "overall": [
+    0.5385714285714286,
+    0.5015310838790197,
+    0.5751907239822946
+   ],
+   "weakest": {
+    "opp": "high_press",
+    "rate": 0.4,
+    "lo": 0.3093997461136028,
+    "hi": 0.4979992153815976
+   },
+   "beats_baseline_everywhere": true
+  },
+  {
+   "objective": "shot_60",
+   "condition": "fresh",
+   "team": "best@objective",
+   "overall": [
+    0.6985714285714286,
+    0.6635690065353099,
+    0.7314062265284933
+   ],
+   "weakest": {
+    "opp": "chaotic",
+    "rate": 0.68,
+    "lo": 0.5833719774632081,
+    "hi": 0.7633098918454312
+   },
+   "beats_baseline_everywhere": false
+  },
+  {
+   "objective": "shot_60",
+   "condition": "fresh",
+   "team": "library",
+   "overall": [
+    0.7085714285714285,
+    0.6738417969194033,
+    0.7410242752195553
+   ],
+   "weakest": {
+    "opp": "mid_block",
+    "rate": 0.68,
+    "lo": 0.5833719774632081,
+    "hi": 0.7633098918454312
+   },
+   "beats_baseline_everywhere": null
+  },
+  {
+   "objective": "shot_60",
+   "condition": "fresh",
+   "team": "selector_latest",
+   "overall": [
+    0.6985714285714286,
+    0.6635690065353099,
+    0.7314062265284933
+   ],
+   "weakest": {
+    "opp": "chaotic",
+    "rate": 0.68,
+    "lo": 0.5833719774632081,
+    "hi": 0.7633098918454312
+   },
+   "beats_baseline_everywhere": false
+  },
+  {
+   "objective": "win_back_20",
+   "condition": "fresh",
+   "team": "best@objective",
+   "overall": [
+    0.7685714285714286,
+    0.7359131161703898,
+    0.798297990419502
+   ],
+   "weakest": {
+    "opp": "possession",
+    "rate": 0.59,
+    "lo": 0.4920125056109662,
+    "hi": 0.6813284290433533
+   },
+   "beats_baseline_everywhere": false
+  },
+  {
+   "objective": "win_back_20",
+   "condition": "fresh",
+   "team": "library",
+   "overall": [
+    0.79,
+    0.7582842073393047,
+    0.8185501258402063
+   ],
+   "weakest": {
+    "opp": "possession",
+    "rate": 0.7,
+    "lo": 0.6041496156718804,
+    "hi": 0.7810524613377188
+   },
+   "beats_baseline_everywhere": null
+  },
+  {
+   "objective": "win_back_20",
+   "condition": "fresh",
+   "team": "selector_latest",
+   "overall": [
+    0.7685714285714286,
+    0.7359131161703898,
+    0.798297990419502
+   ],
+   "weakest": {
+    "opp": "possession",
+    "rate": 0.59,
+    "lo": 0.4920125056109662,
+    "hi": 0.6813284290433533
+   },
+   "beats_baseline_everywhere": false
+  }
+ ],
+ "args": {
+  "teams": [
+   "library",
+   "selector_latest",
+   "best@objective"
+  ],
+  "opponents": [
+   "styles"
+  ],
+  "objectives": [
+   "shot_60",
+   "keep_15",
+   "win_back_20"
+  ],
+  "conditions": [
+   "fresh"
+  ],
+  "scenarios": 100,
+  "baseline": "library",
+  "workers": 4,
+  "seed": 7,
+  "models": "/home/user/SoccerSim/data/models",
+  "out": "reports/objectives/pool_v10_short",
+  "force": false
+ }
+}
