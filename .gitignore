@@ -61,3 +61,4 @@ data/pipeline_v10.log
 data/dpr_queue3.log
 models_decentral/recognizer_ext_*.ckpt
 data/dpr_repositioning.log
+data/expert_pool_v10/
