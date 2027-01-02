@@ -134,7 +134,7 @@ position or urgency, weight on committing actions. Step 7 (extensions) not start
    standard errors in goals. The degraded-view caller is as good as the perfect-view caller and the central
    system.
 4. **Best design choices.** None stands out: every one-at-a-time change is within about two standard
-   errors. A designated (central midfield) caller is at least as good as the ball holder; a hold-down
+   errors. (Follow-ups: k by position raises the caller's agreement in time to 80%.) A designated (central midfield) caller is at least as good as the ball holder; a hold-down
    does nothing measurable.
 
 ## Caveats and next steps
@@ -145,5 +145,132 @@ position or urgency, weight on committing actions. Step 7 (extensions) not start
   quality, given equal goals?) and consider plays whose value depends on coordination.
 - Goals are noisy at 70 games; xG (unblocked shot credit) is the more precise measure, but the two disagree
   for the no-coordination team.
-- Opponent styles barely differ in defence (D-064); "against all seven styles" is weaker than it sounds.
+- Opponent styles barely differed in defence (D-064); they now do (pool v10, D-065), and step 6 was rerun
+  against them (follow-ups below).
 - Step 1 has 12 moments per play; per-role deadlines are uncertain.
+
+## Follow-ups (after steps 1-6)
+
+Full tables: `reports/decentral/comparison/`, `reports/decentral/xg_gap/`,
+`reports/decentral/recognizer_extensions/`. Paired over the same 70 recorded games, k 3, f 0.5 s unless stated.
+
+### Why instincts alone beat the central system on xG (the first caveat above)
+
+The gap is **more and closer shots, not better ones** (`scripts/dpr_xg_gap.py`, the step 6 games replayed
+exactly). Per game, without plays compared with the central system (styles as in step 6):
+
+| | Central | No coordination | Difference |
+|---|---|---|---|
+| Shots | 1.23 | 2.40 | +1.17 ± 0.24 |
+| Mean shot distance (m) | 18.3 | 15.4 | −3.1 ± 0.6 |
+| xG per shot | 0.104 | 0.119 | +0.016 ± 0.012 |
+| Passes completed | 7.8 | 2.3 | −5.5 ± 0.5 |
+| Possession losses | 5.1 | 4.1 | −1.0 ± 0.3 |
+| Opponent shots | 1.14 | 0.66 | −0.49 ± 0.17 |
+
+The plays spend possession on passing (recycling, building out) and lose the ball slightly more often;
+instinct carriers go forward and shoot sooner. Against the distinct styles (pool v10, D-065) the gap also
+shows in goals: **+0.20 ± 0.10 per game** (xG +0.16 ± 0.05). So headline 1 now holds in goals as well as
+xG, at about two standard errors. The library's plays, as written, are too patient for this simulator.
+
+### Design choices not tested before (styles as in step 6, paired against the same team)
+
+| Change | Paired xG | Paired goals | Agreed in time | Messages/game |
+|---|---|---|---|---|
+| Caller (b): acknowledgements | −0.045 ± 0.032 | +0.00 ± 0.06 | 73% (baseline 72%) | 75,430 (about 11 times) |
+| Caller (b): k by position, same total links | −0.049 ± 0.038 | −0.03 ± 0.07 | **80%** (baseline 72%) | 7,552 |
+| Caller (b): k by urgency, same total links | −0.090 ± 0.042 | −0.09 ± 0.06 | 75% | 7,111 |
+| Sensing: k by position | +0.016 ± 0.034 | −0.04 ± 0.06 | 52% (baseline 50%) | 77,098 |
+| Sensing: k by urgency | −0.010 ± 0.033 | −0.11 ± 0.06 | 52% | 77,642 |
+| Sensing: weight on committing actions 0.3 | +0.023 ± 0.035 | −0.11 ± 0.06 | 50% | 73,235 |
+| Sensing: weight on committing actions 0.6 | +0.004 ± 0.041 | −0.04 ± 0.08 | 56% | 72,974 |
+
+- **k by position** (central midfielders 5 links, the keeper 1) is the one change that helps agreement:
+  80% of calls reach every role in time, against 72%, with the same total links. Value does not move
+  measurably.
+- **k by urgency** is slightly worse in xG (about two standard errors): links follow the most urgent
+  players, who are near the ball, not the roles the call must reach.
+- **Acknowledgements** cost about 11 times the messages and change nothing measurable.
+- **Weight on committing actions** 0.6 raises agreement from 50% to 56%; no change in value.
+
+### Step 6 against the distinct styles (pool v10)
+
+| Team | Paired xG v central | Paired goals v central | Agreed in time |
+|---|---|---|---|
+| No coordination | **+0.164 ± 0.050** | **+0.20 ± 0.10** | — |
+| Perfect-view caller (a) | −0.056 ± 0.045 | +0.04 ± 0.08 | 75% |
+| Degraded-view caller (b) | −0.036 ± 0.051 | −0.06 ± 0.09 | 75% |
+| With sensing | +0.033 ± 0.063 | −0.04 ± 0.08 | 54% |
+| Sensing only (k = 0) | −0.055 ± 0.057 | −0.09 ± 0.08 | 60% |
+
+The conclusions of step 6 stand. Against the distinct styles, sensing only (k = 0) is no longer clearly
+worse than the central system (it was −0.20 ± 0.09 in goals).
+
+### Step 7: held-out styles
+
+- **Convergence:** calls agree in time as often against the two held-out styles as against the training
+  styles (caller (b) 76% v 74%, sensing 51% v 55%; pool v10).
+- **Recognition:** a recognizer trained only against the five training styles names the running play as
+  well against the held-out styles (76.1% ± 0.8%) as against the training styles (75.6% ± 0.4%). The step 4
+  recognizer saw all seven. Recognition does not depend on knowing the opponent.
+
+### Step 7: information quality (sight distance and noise; distinct styles)
+
+| Change (against sight 30 m) | Caller (b): agreed in time / paired xG | Sensing: agreed in time / paired xG |
+|---|---|---|
+| Sight 10 m | 65% / −0.001 ± 0.045 | 43% / −0.073 ± 0.045 |
+| Sight 20 m | 72% / +0.056 ± 0.047 | 46% / −0.103 ± 0.058 |
+| Sight 30 m (baseline) | 75% | 54% |
+| Sight 50 m | 75% / −0.070 ± 0.042 | 64% / +0.007 ± 0.040 |
+| Whole pitch | 74% / −0.065 ± 0.043 | 68% / −0.011 ± 0.048 |
+| No noise | 71% / +0.034 ± 0.045 | 54% / −0.086 ± 0.049 |
+| Twice the noise | 75% / +0.019 ± 0.035 | 52% / −0.040 ± 0.050 |
+
+- **Sight distance matters for sensing, noise does not.** Sensing agreement rises from 43% at 10 m to
+  68% with the whole pitch in sight; removing or doubling position noise leaves it at 52-54%. Players
+  disagree mostly about what they cannot see, not about how precisely they see it. This agrees with
+  headline 4: rule 1 removals come from trigger conditions that look unmet from a player's own picture.
+- The caller only needs its own picture; its agreement changes only at 10 m (65%).
+- No setting changes value by more than about two standard errors (sensing at 20 m: −0.10 ± 0.06).
+
+### Step 7: opponents reading our plays
+
+A recognizer with the same architecture, trained on an opponent's view of our plays, reads them as well
+as our teammates do: 68-80% from 0.2 to 3 s, against 69-78% for teammates. Per play, readability to
+teammates and to opponents correlate at **0.96** (29 plays). What makes a play recognizable (the
+situation it starts in, its shape) is equally visible to the other side. There is no readable but
+unpredictable play in this library. A few plays are clearly less readable to opponents than to
+teammates (wide overlap cross 33% v 54%, direct counterattack 53% v 67%, high press sideline trap 57% v 71%);
+a few the other way (switch of play 65% v 49%, counterpress 81% v 66%).
+
+### Step 7: plays never seen (stand-in for generated plays)
+
+Four library plays were left out of training. Instead of a play's name, the network predicts for the
+observer whether it has a role and where it will be in 2 s:
+
+| | Role: accuracy (base rate) | Position error in 2 s | Constant-velocity guess |
+|---|---|---|---|
+| Plays seen in training | 88% (60%) | 3.0 m | 4.5 m |
+| Plays never seen | **69% (75%)** | 3.5 m | 4.8 m |
+
+- **Where a teammate is going carries over:** on unseen plays the position error is 3.5 m, against
+  3.0 m on seen plays and 4.8 m for a constant-velocity guess.
+- **Whether a teammate has a role does not:** 69% is below the 75% of always guessing "has a role".
+  A recognizer could help players follow a generated play's movement, not tell who is in it.
+
+### Repositioning plays
+
+The runner play (v2) now triggers when the runner is offside or more than 5 m short of their last line.
+It stays rare, because it inherits the through ball's other triggers (a midfielder or near-side centre
+back on the ball with time, their line high): the through ball itself is available at about 1% of the
+central system's decisions. Re-test: `reports/decentral/repositioning/`.
+
+### What the follow-ups change
+
+- The central finding is now clearer: **the plays, as written, lose to instincts because they are too
+  patient** (fewer, longer shots, more passes, more turnovers), and against the distinct styles this
+  shows in goals too. Coordination cannot add value while the plays it coordinates lose value. The next
+  useful step is plays that attack faster (fewer passes before a shot), then rerun step 6.
+- Of the design choices, **k by position** is worth adopting for a designated caller (agreement 72% → 80%
+  at no extra messages).
+- For sensing, **how far players see** is the information dial that matters; noise is not.
