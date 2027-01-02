@@ -1476,3 +1476,48 @@ Rates are against the weakest style; targets as in D-063.
 - Finding: the scripted styles differ only by small score bonuses (0.02–0.06) on a few plays. For
   keep_15, 97 of 100 situations end the same way against all 7 styles. "Against every style" is
   therefore a weak test, above all when the opponent is defending.
+
+## D-065 · Distinct opponent styles (pool v10); expert adopted for keep_15 and chance_180
+
+With the user's approval, the iteration-0 expert became the play chooser for keep_15 and
+chance_180 (team `best@<objective>`, `configs/best_models.yaml` `objective_teams`), and the
+scripted styles were made genuinely different.
+
+**Distinct styles.** Each style in `configs/league.yaml` now has a `behaviour`
+(`soccersim/controllers/behaviour.py`) for when it is defending and on the ball: line height,
+compactness and width, how many press and from where, tackle rate, the carrier's pass risk and
+off-ball roaming. high_press pushes up 18 m with 3 pressers and tackles 1.8x as often;
+low_block_counter drops 15 m and only presses in its own third. This changes the pool
+fingerprint, so `pool_version` is 10 and the critic and selector were retrained (run 9). With the
+library against all 7 styles (reports/objectives/styles_pool_v10), keep_15 situations that end the
+same way against every style fell from 97 to 48 of 100, and the spread between styles rose from 1
+to 22 points (high_press 19%, low_block_counter 41%). win_back_20 barely changed (42 → 45 same,
+spread 0.17 → 0.16): the styles differ less when they have the ball.
+
+**Experts rebuilt.** The pool v9 expert networks had not been saved and were lost with a
+container. They were rebuilt under pool v10 (iteration 0; 300 search games for keep_15, 100 for
+chance_180) and saved to `models_best/expert/` (tracked). Distillation: keep_15 picks the search's
+best 51% of the time (base ranking 43%, chance 38%); chance_180 45% (base 45%, chance 40%), so the
+chance_180 network learned nothing beyond the base ranking.
+
+**Results under pool v10** (reports/objectives/pool_v10_short, pool_v10_long; 100 situations,
+50 for chance_180; 95% Wilson intervals; against the weakest style; targets as in D-063):
+
+| Objective | Library | selector_latest | best@objective | Target |
+|---|---|---|---|---|
+| keep_15 | 19% (13–28) | 40% (31–50) | **49% (39–59)**; overall 71% | 75% |
+| chance_180 | 38% (26–52) | 20% (11–33) | 26% (16–40); overall 41% | 60% |
+| shot_60 | 68% (58–76) | 68% (58–76) | = selector_latest | 90% |
+| win_back_20 | 70% (60–78) | 59% (49–68) | = selector_latest | 75% |
+
+- keep_15: the expert beats the library against every style and beats the selector, but misses
+  the target against high_press (49%). Against the styles it was tuned near (mid_block,
+  low_block_counter, possession) it is at 75–79%, about the pool v9 level. The harder, distinct
+  high_press is what drops the headline, not a worse network.
+- chance_180: the rebuilt expert is no better than the library and probably worse (overall 41%
+  (36–46) v 47% (42–52)). The adoption stands as approved, but it should be reconsidered.
+- The stored best selector (`models_best/selector`, pool v5) knows 33 of the library's 38 plays
+  and can no longer run. Objectives without an adopted network now use `selector_latest`.
+  Replacing the stored best selector awaits the user's decision.
+- selector_latest is worse than the library on win_back_20 against possession (59% v 70%) and on
+  chance_180 against high_press.
