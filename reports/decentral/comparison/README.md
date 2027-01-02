@@ -45,7 +45,7 @@ Baseline: caller-b_cmp_v10, sensing_cmp_v10.
 | Sensing: sight 50 m | 70 | +0.007 ± 0.040 | +0.06 ± 0.10 | 64% | 72,823 |
 | Sensing: whole pitch in sight | 70 | -0.011 ± 0.048 | +0.06 ± 0.09 | 68% | 72,597 |
 | Sensing: no noise | 70 | -0.086 ± 0.049 | -0.06 ± 0.08 | 54% | 72,831 |
-| Sensing: twice the noise | 38 | -0.048 ± 0.054 | -0.08 ± 0.09 | 51% | 73,336 |
+| Sensing: twice the noise | 70 | -0.040 ± 0.050 | +0.07 ± 0.08 | 52% | 72,775 |
 
 ## Extension: held-out styles
 
