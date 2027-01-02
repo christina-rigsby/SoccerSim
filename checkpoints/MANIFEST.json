@@ -1,10 +1,11 @@
 {
-  "saved": "2027-01-02 02:51 UTC",
+  "saved": "2027-01-02 03:38 UTC",
   "files": [
     "models/critic.pt",
     "models/response.pt",
     "models/meta.json",
     "models/critic_metrics.json",
+    "models/selector/",
     "pipeline_state/"
   ],
   "pool_fingerprint": "9c4fd33a087b",

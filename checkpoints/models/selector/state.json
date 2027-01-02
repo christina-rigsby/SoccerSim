@@ -1,0 +1,31 @@
+{
+ "history": [
+  {
+   "iteration": 0,
+   "fit": {
+    "rows": 60000,
+    "mse": 0.022032426670193672,
+    "baseline_mse": 0.021955786272883415,
+    "mean_mse": 0.023022102192044258
+   },
+   "wall_s": 1134.1
+  },
+  {
+   "iteration": 1,
+   "epsilon": 0.2,
+   "games": 300,
+   "mean_play_reward": 0.005984083384805435,
+   "shots": 68,
+   "goals_for": 5,
+   "goals_against": 6,
+   "fit": {
+    "rows": 60000,
+    "mse": 0.018743691965937614,
+    "baseline_mse": 0.018687264993786812,
+    "mean_mse": 0.019745633006095886
+   },
+   "wall_s": 1390.1
+  }
+ ],
+ "fitted_on_phase_a": true
+}
