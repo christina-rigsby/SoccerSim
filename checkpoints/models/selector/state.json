@@ -57,6 +57,22 @@
     "mean_mse": 0.024570031091570854
    },
    "wall_s": 1374.2
+  },
+  {
+   "iteration": 4,
+   "epsilon": 0.05,
+   "games": 300,
+   "mean_play_reward": 0.0036717635135135145,
+   "shots": 99,
+   "goals_for": 6,
+   "goals_against": 11,
+   "fit": {
+    "rows": 60000,
+    "mse": 0.01693216897547245,
+    "baseline_mse": 0.01683768630027771,
+    "mean_mse": 0.017692551016807556
+   },
+   "wall_s": 1337.3
   }
  ],
  "fitted_on_phase_a": true
