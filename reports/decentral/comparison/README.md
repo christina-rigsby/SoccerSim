@@ -53,9 +53,9 @@ Share of calls agreed in time, against the training styles and against the two h
 
 | Team | Training styles | Held-out styles |
 |---|---|---|
-| caller-a_cmp | 75% | nan% |
-| caller-b_cmp | 73% | nan% |
-| sensing_cmp | 50% | nan% |
-| caller-a_cmp_v10 | 75% | nan% |
-| caller-b_cmp_v10 | 75% | nan% |
-| sensing_cmp_v10 | 54% | nan% |
+| caller-a_cmp | 75% | 74% |
+| caller-b_cmp | 73% | 73% |
+| sensing_cmp | 49% | 50% |
+| caller-a_cmp_v10 | 76% | 72% |
+| caller-b_cmp_v10 | 74% | 76% |
+| sensing_cmp_v10 | 55% | 51% |

@@ -8,8 +8,8 @@
    "gd_se": 0.06104676956673598,
    "agreed": 0.7275963098469319,
    "messages": 75429.9,
-   "agreed_held_out": null,
-   "agreed_training_styles": 0.7275963098469319
+   "agreed_held_out": 0.7473297716482301,
+   "agreed_training_styles": 0.7197029251264125
   },
   "Caller (b): k by position (same total links)": {
    "games": 70,
@@ -19,8 +19,8 @@
    "gd_se": 0.07328841624051433,
    "agreed": 0.8030694224449485,
    "messages": 7551.971428571429,
-   "agreed_held_out": null,
-   "agreed_training_styles": 0.8030694224449485
+   "agreed_held_out": 0.8011104894098777,
+   "agreed_training_styles": 0.8038529956589768
   },
   "Caller (b): k by urgency (same total links)": {
    "games": 70,
@@ -30,8 +30,8 @@
    "gd_se": 0.060168352985402886,
    "agreed": 0.7499376619588581,
    "messages": 7110.585714285714,
-   "agreed_held_out": null,
-   "agreed_training_styles": 0.7499376619588581
+   "agreed_held_out": 0.7437944671299934,
+   "agreed_training_styles": 0.7523949398904041
   },
   "Sensing: k by position": {
    "games": 70,
@@ -41,8 +41,8 @@
    "gd_se": 0.06250702415424007,
    "agreed": 0.5205573543798658,
    "messages": 77097.87142857142,
-   "agreed_held_out": null,
-   "agreed_training_styles": 0.5205573543798658
+   "agreed_held_out": 0.5352287406466647,
+   "agreed_training_styles": 0.5146887998731464
   },
   "Sensing: k by urgency": {
    "games": 70,
@@ -52,8 +52,8 @@
    "gd_se": 0.05947617141331808,
    "agreed": 0.5177832764691519,
    "messages": 77641.91428571429,
-   "agreed_held_out": null,
-   "agreed_training_styles": 0.5177832764691519
+   "agreed_held_out": 0.5564565117457795,
+   "agreed_training_styles": 0.5023139823585009
   },
   "Sensing: weight on committing actions 0.3": {
    "games": 70,
@@ -63,8 +63,8 @@
    "gd_se": 0.0628609070960214,
    "agreed": 0.5036113196750308,
    "messages": 73235.44285714286,
-   "agreed_held_out": null,
-   "agreed_training_styles": 0.5036113196750308
+   "agreed_held_out": 0.49710315512271075,
+   "agreed_training_styles": 0.5062145854959588
   },
   "Sensing: weight on committing actions 0.6": {
    "games": 70,
@@ -74,8 +74,8 @@
    "gd_se": 0.07731443230962738,
    "agreed": 0.5616122962242025,
    "messages": 72973.8,
-   "agreed_held_out": null,
-   "agreed_training_styles": 0.5616122962242025
+   "agreed_held_out": 0.5510183468680366,
+   "agreed_training_styles": 0.5658498759666688
   }
  },
  "Step 6 again against the distinct styles (pool v10, D-065)": {
@@ -87,7 +87,7 @@
    "gd_se": 0.10494995356656042,
    "agreed": NaN,
    "messages": 0.0,
-   "agreed_held_out": null,
+   "agreed_held_out": NaN,
    "agreed_training_styles": NaN
   },
   "Without sensing (a) perfect-view caller": {
@@ -98,8 +98,8 @@
    "gd_se": 0.0849691559814776,
    "agreed": 0.7466464595221626,
    "messages": 6838.542857142857,
-   "agreed_held_out": null,
-   "agreed_training_styles": 0.7466464595221626
+   "agreed_held_out": 0.7190888539728006,
+   "agreed_training_styles": 0.7576695017419073
   },
   "Without sensing (b) degraded-view caller": {
    "games": 70,
@@ -109,8 +109,8 @@
    "gd_se": 0.08843173382264775,
    "agreed": 0.7477254690524955,
    "messages": 6855.128571428571,
-   "agreed_held_out": null,
-   "agreed_training_styles": 0.7477254690524955
+   "agreed_held_out": 0.7623778663697524,
+   "agreed_training_styles": 0.7418645101255925
   },
   "With sensing": {
    "games": 70,
@@ -120,8 +120,8 @@
    "gd_se": 0.08249653806831189,
    "agreed": 0.5370043042890504,
    "messages": 72892.97142857143,
-   "agreed_held_out": null,
-   "agreed_training_styles": 0.5370043042890504
+   "agreed_held_out": 0.5132450351580068,
+   "agreed_training_styles": 0.5465080119414679
   },
   "Sensing only (k = 0)": {
    "games": 70,
@@ -131,8 +131,8 @@
    "gd_se": 0.0832637982592793,
    "agreed": 0.6004023585612528,
    "messages": 0.0,
-   "agreed_held_out": null,
-   "agreed_training_styles": 0.6004023585612528
+   "agreed_held_out": 0.5801043137619218,
+   "agreed_training_styles": 0.6085215764809853
   }
  },
  "Extension: information quality (distinct styles; against the same team at sight 30 m)": {
@@ -144,8 +144,8 @@
    "gd_se": 0.08843173382264777,
    "agreed": 0.6532450769017709,
    "messages": 6831.428571428572,
-   "agreed_held_out": null,
-   "agreed_training_styles": 0.6532450769017709
+   "agreed_held_out": 0.7136826913504215,
+   "agreed_training_styles": 0.6290700311223104
   },
   "Caller (b): sight 20 m": {
    "games": 70,
@@ -155,8 +155,8 @@
    "gd_se": 0.09819428556006649,
    "agreed": 0.7228497761475939,
    "messages": 6877.714285714285,
-   "agreed_held_out": null,
-   "agreed_training_styles": 0.7228497761475939
+   "agreed_held_out": 0.7768925869452186,
+   "agreed_training_styles": 0.7012326518285442
   },
   "Caller (b): sight 50 m": {
    "games": 70,
@@ -166,8 +166,8 @@
    "gd_se": 0.051851265002336264,
    "agreed": 0.7451759090205854,
    "messages": 6869.871428571429,
-   "agreed_held_out": null,
-   "agreed_training_styles": 0.7451759090205854
+   "agreed_held_out": 0.7370919682631344,
+   "agreed_training_styles": 0.7484094853235657
   },
   "Caller (b): whole pitch in sight": {
    "games": 70,
@@ -177,8 +177,8 @@
    "gd_se": 0.053728204002678574,
    "agreed": 0.7441765642146301,
    "messages": 6864.214285714285,
-   "agreed_held_out": null,
-   "agreed_training_styles": 0.7441765642146301
+   "agreed_held_out": 0.7450044261755923,
+   "agreed_training_styles": 0.7438454194302451
   },
   "Caller (b): no noise": {
    "games": 70,
@@ -188,8 +188,8 @@
    "gd_se": 0.08110447288550059,
    "agreed": 0.7057121447924298,
    "messages": 6856.414285714286,
-   "agreed_held_out": null,
-   "agreed_training_styles": 0.7057121447924298
+   "agreed_held_out": 0.6931889293722403,
+   "agreed_training_styles": 0.7107214309605057
   },
   "Caller (b): twice the noise": {
    "games": 70,
@@ -199,8 +199,8 @@
    "gd_se": 0.0754362252218206,
    "agreed": 0.7539690676873249,
    "messages": 6830.785714285715,
-   "agreed_held_out": null,
-   "agreed_training_styles": 0.7539690676873249
+   "agreed_held_out": 0.7683804554950333,
+   "agreed_training_styles": 0.7482045125642415
   },
   "Sensing: sight 10 m": {
    "games": 70,
@@ -210,8 +210,8 @@
    "gd_se": 0.07881104062391006,
    "agreed": 0.43285495507608335,
    "messages": 71095.54285714286,
-   "agreed_held_out": null,
-   "agreed_training_styles": 0.43285495507608335
+   "agreed_held_out": 0.4284921914087506,
+   "agreed_training_styles": 0.4346000605430164
   },
   "Sensing: sight 20 m": {
    "games": 70,
@@ -221,8 +221,8 @@
    "gd_se": 0.09267780101164963,
    "agreed": 0.45804392643335207,
    "messages": 72205.28571428571,
-   "agreed_held_out": null,
-   "agreed_training_styles": 0.45804392643335207
+   "agreed_held_out": 0.4440513159994971,
+   "agreed_training_styles": 0.4636409706068942
   },
   "Sensing: sight 50 m": {
    "games": 70,
@@ -232,8 +232,8 @@
    "gd_se": 0.09734724570665873,
    "agreed": 0.6398537276236577,
    "messages": 72822.77142857143,
-   "agreed_held_out": null,
-   "agreed_training_styles": 0.6398537276236577
+   "agreed_held_out": 0.6140522418972245,
+   "agreed_training_styles": 0.6501743219142309
   },
   "Sensing: whole pitch in sight": {
    "games": 70,
@@ -243,8 +243,8 @@
    "gd_se": 0.08843173382264777,
    "agreed": 0.6805738302018391,
    "messages": 72597.08571428571,
-   "agreed_held_out": null,
-   "agreed_training_styles": 0.6805738302018391
+   "agreed_held_out": 0.6787842299693934,
+   "agreed_training_styles": 0.6812896702948176
   },
   "Sensing: no noise": {
    "games": 70,
@@ -254,8 +254,8 @@
    "gd_se": 0.08110447288550059,
    "agreed": 0.5410158506938774,
    "messages": 72831.38571428572,
-   "agreed_held_out": null,
-   "agreed_training_styles": 0.5410158506938774
+   "agreed_held_out": 0.505963447652409,
+   "agreed_training_styles": 0.555036811910465
   },
   "Sensing: twice the noise": {
    "games": 70,
@@ -265,8 +265,8 @@
    "gd_se": 0.07700777990711724,
    "agreed": 0.5179416215160438,
    "messages": 72774.85714285714,
-   "agreed_held_out": null,
-   "agreed_training_styles": 0.5179416215160438
+   "agreed_held_out": 0.4841142685339438,
+   "agreed_training_styles": 0.531472562708884
   }
  }
 }

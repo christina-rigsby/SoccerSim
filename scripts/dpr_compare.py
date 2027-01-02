@@ -53,11 +53,27 @@ SECTIONS = [
 ]
 
 
+_OPP: dict[str, str] = {}
+
+
+def opponent_of(game_id: str) -> str:
+    """The recorded game's opponent style (the game records keep only the game id)."""
+    if not _OPP:
+        sys.path.insert(0, str(ROOT))
+        from soccersim.decentral.moments import recorded_games
+
+        _OPP.update({g["game_id"]: g["opponent"] for g in recorded_games(70, 6601)})  # dpr_frontier SEED
+    return _OPP.get(game_id, "")
+
+
 def load(name: str) -> dict[str, dict]:
     path = DATA / f"{name}.jsonl"
     if not path.exists():
         return {}
-    return {r["game_id"]: r for r in map(json.loads, path.read_text().splitlines())}
+    rows = {r["game_id"]: r for r in map(json.loads, path.read_text().splitlines())}
+    for r in rows.values():
+        r["style"] = r.get("style") or opponent_of(r["game_id"])
+    return rows
 
 
 def agreed(r: dict) -> float:
