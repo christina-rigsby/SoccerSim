@@ -28,6 +28,25 @@ Baseline: central_cmp_v10.
 | With sensing | 70 | +0.033 ± 0.063 | -0.04 ± 0.08 | 54% | 72,893 |
 | Sensing only (k = 0) | 70 | -0.055 ± 0.057 | -0.09 ± 0.08 | 60% | 0 |
 
+## Extension: information quality (distinct styles; against the same team at sight 30 m)
+
+Baseline: caller-b_cmp_v10, sensing_cmp_v10.
+
+| Team or change | Games | Paired xG | Paired goals | Agreed in time | Messages/game |
+|---|---|---|---|---|---|
+| Caller (b): sight 10 m | 70 | -0.001 ± 0.045 | +0.06 ± 0.09 | 65% | 6,831 |
+| Caller (b): sight 20 m | 70 | +0.056 ± 0.047 | +0.14 ± 0.10 | 72% | 6,878 |
+| Caller (b): sight 50 m | 70 | -0.070 ± 0.042 | +0.01 ± 0.05 | 75% | 6,870 |
+| Caller (b): whole pitch in sight | 70 | -0.065 ± 0.043 | +0.03 ± 0.05 | 74% | 6,864 |
+| Caller (b): no noise | 70 | +0.034 ± 0.045 | +0.06 ± 0.08 | 71% | 6,856 |
+| Caller (b): twice the noise | 70 | +0.019 ± 0.035 | +0.09 ± 0.08 | 75% | 6,831 |
+| Sensing: sight 10 m | 70 | -0.073 ± 0.045 | +0.00 ± 0.08 | 43% | 71,096 |
+| Sensing: sight 20 m | 70 | -0.103 ± 0.058 | -0.09 ± 0.09 | 46% | 72,205 |
+| Sensing: sight 50 m | 70 | +0.007 ± 0.040 | +0.06 ± 0.10 | 64% | 72,823 |
+| Sensing: whole pitch in sight | 70 | -0.011 ± 0.048 | +0.06 ± 0.09 | 68% | 72,597 |
+| Sensing: no noise | 70 | -0.086 ± 0.049 | -0.06 ± 0.08 | 54% | 72,831 |
+| Sensing: twice the noise | 38 | -0.048 ± 0.054 | -0.08 ± 0.09 | 51% | 73,336 |
+
 ## Extension: held-out styles
 
 Share of calls agreed in time, against the training styles and against the two held-out styles (possession, wing play).

@@ -134,5 +134,139 @@
    "agreed_held_out": null,
    "agreed_training_styles": 0.6004023585612528
   }
+ },
+ "Extension: information quality (distinct styles; against the same team at sight 30 m)": {
+  "Caller (b): sight 10 m": {
+   "games": 70,
+   "xg": -0.001184285714285709,
+   "xg_se": 0.04502907230366664,
+   "gd": 0.05714285714285714,
+   "gd_se": 0.08843173382264777,
+   "agreed": 0.6532450769017709,
+   "messages": 6831.428571428572,
+   "agreed_held_out": null,
+   "agreed_training_styles": 0.6532450769017709
+  },
+  "Caller (b): sight 20 m": {
+   "games": 70,
+   "xg": 0.056197142857142855,
+   "xg_se": 0.04707541854235172,
+   "gd": 0.14285714285714285,
+   "gd_se": 0.09819428556006649,
+   "agreed": 0.7228497761475939,
+   "messages": 6877.714285714285,
+   "agreed_held_out": null,
+   "agreed_training_styles": 0.7228497761475939
+  },
+  "Caller (b): sight 50 m": {
+   "games": 70,
+   "xg": -0.06985428571428572,
+   "xg_se": 0.04212774606297664,
+   "gd": 0.014285714285714285,
+   "gd_se": 0.051851265002336264,
+   "agreed": 0.7451759090205854,
+   "messages": 6869.871428571429,
+   "agreed_held_out": null,
+   "agreed_training_styles": 0.7451759090205854
+  },
+  "Caller (b): whole pitch in sight": {
+   "games": 70,
+   "xg": -0.06508,
+   "xg_se": 0.04263712986428826,
+   "gd": 0.02857142857142857,
+   "gd_se": 0.053728204002678574,
+   "agreed": 0.7441765642146301,
+   "messages": 6864.214285714285,
+   "agreed_held_out": null,
+   "agreed_training_styles": 0.7441765642146301
+  },
+  "Caller (b): no noise": {
+   "games": 70,
+   "xg": 0.03352714285714286,
+   "xg_se": 0.04530006754694157,
+   "gd": 0.05714285714285714,
+   "gd_se": 0.08110447288550059,
+   "agreed": 0.7057121447924298,
+   "messages": 6856.414285714286,
+   "agreed_held_out": null,
+   "agreed_training_styles": 0.7057121447924298
+  },
+  "Caller (b): twice the noise": {
+   "games": 70,
+   "xg": 0.019057142857142863,
+   "xg_se": 0.0345849313500294,
+   "gd": 0.08571428571428572,
+   "gd_se": 0.0754362252218206,
+   "agreed": 0.7539690676873249,
+   "messages": 6830.785714285715,
+   "agreed_held_out": null,
+   "agreed_training_styles": 0.7539690676873249
+  },
+  "Sensing: sight 10 m": {
+   "games": 70,
+   "xg": -0.07297,
+   "xg_se": 0.04469510324450842,
+   "gd": 0.0,
+   "gd_se": 0.07881104062391006,
+   "agreed": 0.43285495507608335,
+   "messages": 71095.54285714286,
+   "agreed_held_out": null,
+   "agreed_training_styles": 0.43285495507608335
+  },
+  "Sensing: sight 20 m": {
+   "games": 70,
+   "xg": -0.10250571428571428,
+   "xg_se": 0.05763145200666327,
+   "gd": -0.08571428571428572,
+   "gd_se": 0.09267780101164963,
+   "agreed": 0.45804392643335207,
+   "messages": 72205.28571428571,
+   "agreed_held_out": null,
+   "agreed_training_styles": 0.45804392643335207
+  },
+  "Sensing: sight 50 m": {
+   "games": 70,
+   "xg": 0.00731285714285714,
+   "xg_se": 0.03977936848448639,
+   "gd": 0.05714285714285714,
+   "gd_se": 0.09734724570665873,
+   "agreed": 0.6398537276236577,
+   "messages": 72822.77142857143,
+   "agreed_held_out": null,
+   "agreed_training_styles": 0.6398537276236577
+  },
+  "Sensing: whole pitch in sight": {
+   "games": 70,
+   "xg": -0.01083,
+   "xg_se": 0.04763238626093566,
+   "gd": 0.05714285714285714,
+   "gd_se": 0.08843173382264777,
+   "agreed": 0.6805738302018391,
+   "messages": 72597.08571428571,
+   "agreed_held_out": null,
+   "agreed_training_styles": 0.6805738302018391
+  },
+  "Sensing: no noise": {
+   "games": 70,
+   "xg": -0.08581714285714286,
+   "xg_se": 0.04882270425967254,
+   "gd": -0.05714285714285714,
+   "gd_se": 0.08110447288550059,
+   "agreed": 0.5410158506938774,
+   "messages": 72831.38571428572,
+   "agreed_held_out": null,
+   "agreed_training_styles": 0.5410158506938774
+  },
+  "Sensing: twice the noise": {
+   "games": 38,
+   "xg": -0.04761052631578946,
+   "xg_se": 0.05393498757420625,
+   "gd": -0.07894736842105263,
+   "gd_se": 0.08749378313511796,
+   "agreed": 0.5131732931355489,
+   "messages": 73336.5,
+   "agreed_held_out": null,
+   "agreed_training_styles": 0.5131732931355489
+  }
  }
 }
